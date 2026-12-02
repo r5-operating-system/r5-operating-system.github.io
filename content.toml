@@ -87,7 +87,7 @@ title = "The short version."
 
   [[home.features.item]]
   title = "Graphics in motion."
-  text = "Your graphics card is doing more of the heavy lifting, bringing the desktop to life through GPU-accelerated rendering. Under the hood, Skia, Vulkan via RADV and OpenGL make it happen."
+  text = "Your graphics card is doing more of the heavy lifting, bringing the desktop to life through GPU-accelerated rendering. Under the hood, Skia, Vulkan via RADV and OpenGL make it happen. Games can now draw with Vulkan too, On Selected Hardware."
   shot = "effects"
 
   [[home.features.item]]
@@ -97,8 +97,18 @@ title = "The short version."
 
   [[home.features.item]]
   title = "Make yourself at home."
-  text = "A proper and secure sign-in experience, screen locking and separate home folders make R5 feel like a complete, personal desktop. Your account, your files, your space."
+  text = "Everyone gets their own account, files and space, with a proper sign-in screen and screen locking. Switch between people without closing a thing, lend your computer with a Guest account that cleans up after itself, and swap files in the Shared folder."
   shot = "signin"
+
+  [[home.features.item]]
+  title = "You're in charge."
+  text = "Apps no longer get full power over your computer. When something needs an administrator, R5 dims the screen and asks first. Need it in Terminal? Type sudo. Forgot your password? Reset it in Safe mode."
+  shot = "accounts"
+
+  [[home.features.item]]
+  title = "Room to spread out."
+  text = "Plug in a second monitor and your desktop grows with it. Windows glide across, every screen gets its own wallpaper, and you arrange them to fit your desk. Multi-monitor works On Selected Hardware."
+  shot = "display"
 
   [[home.features.item]]
   title = "Better connected."
@@ -107,7 +117,7 @@ title = "The short version."
 
   [[home.features.item]]
   title = "Ready for your devices."
-  text = "Print wirelessly, stream music to AirPlay speakers and connect the controllers you already own. PlayStation, Xbox, Nintendo and 8BitDo are welcome, with rumble and DualSense adaptive trigger support included."
+  text = "Print wirelessly and connect the controllers you already own. PlayStation, Xbox, Nintendo and 8BitDo are welcome, with rumble and DualSense adaptive trigger support included."
   shot = "controllers"
 
   [[home.features.item]]
