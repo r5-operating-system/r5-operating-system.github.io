@@ -183,7 +183,8 @@ filters = ["Settings", "Look", "Devices"]
 #   caption  = the line under the picture ("Title — text").
 #   tags     = which filter buttons show it.
 #   gallery  = false hides it from the Screenshots page (still usable on Home).
-#   cut      = false keeps the whole screen instead of cutting out the windows.
+#   cut      = true cuts out the windows; without it the whole desktop shows
+#              (owner, 9 Dec 2026), pixel for pixel.
 #   area     = [left, top, right, bottom] as fractions, to use only part of the screen.
 
 [[shot]]
