@@ -220,7 +220,9 @@ def build_home() -> None:
 				 f'<a class="btn" href="{C["site"]["github"]}">{n["button"]}</a></div></section>')
 
 	e = h["end_ready"] if RELEASE else h["end"]
+	count = downloads_text(e) if RELEASE else ""
 	body += (f'<section class="end"><div><div class="num">{e["kicker"]}</div><h2>{e["title"]}</h2><p>{e["text"]}</p>'
+			 + (f'<p class="hint">{count}</p>' if count else "") +
 			 f'<a class="btn" href="{C["site"]["github"]}">{e["button"]}</a>'
 			 f'<a class="btn o" href="/whats-new/">{e["button2"]}</a></div></section>')
 
@@ -321,6 +323,14 @@ def build_developers() -> None:
 	page("/developers/", "Developers", body, "/developers/")
 
 
+def downloads_text(texts: dict) -> str:
+	"""'Downloaded 1,234 times so far', from release.json; empty without a count."""
+	n = RELEASE.get("downloads")
+	if not isinstance(n, int):
+		return ""
+	return texts["downloads_one"] if n == 1 else texts["downloads"].format(n=f"{n:,}")
+
+
 def build_download() -> None:
 	d = C["download"]
 	if RELEASE:
@@ -340,6 +350,7 @@ def build_download() -> None:
 				f'<h3 style="margin-top:50px;font-size:28px">{ready["steps_title"]}</h3><ol class="steps">{steps}</ol>'
 				f'<div class="status"><div><b>{ready["date_label"]}</b><span>{esc(r["date"])}</span></div>'
 				f'<div><b>{ready["check_label"]}</b><span>{ready["check_text"]} {files}</span></div>'
+				+ (f'<div><b>{ready["downloads_label"]}</b><span>{downloads_text(ready)}</span></div>' if downloads_text(ready) else "") +
 				f'<div><b><span class="dot"></span>{d["status_label"]}</b><span>{d["status"]}</span></div></div></main>')
 		page("/download/", "Download", body, "/download/")
 		return

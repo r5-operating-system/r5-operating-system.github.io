@@ -177,6 +177,8 @@ title = "Try it."
 text = "An early test version is out. Put it on a USB stick and look around."
 button = "★ Follow on GitHub"
 button2 = "Read what's new"
+downloads = "Downloaded {n} times so far."
+downloads_one = "Downloaded once so far."
 
 # ---------------------------------------------------------------- Screenshots page
 
@@ -426,3 +428,6 @@ steps = [
 date_label = "Released"
 check_label = "Check your download"
 check_text = "Checksums, signed with the R5 release key:"
+downloads_label = "Downloads"
+downloads = "{n}, all versions together"
+downloads_one = "1, all versions together"
