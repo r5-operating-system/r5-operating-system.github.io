@@ -49,11 +49,13 @@ SHOTS: dict[str, dict] = {}
 
 
 def _render(src: pathlib.Path, spec: dict) -> tuple[str, int, int]:
-	cut = spec.get("cut", True)
+	# The whole desktop by default (owner, 9 Dec 2026): a shot is cut out
+	# only when content.toml says cut = true.
+	cut = spec.get("cut", False)
 	area = spec.get("area")
 	keep_small = spec.get("keep_small", False)
 	data = src.read_bytes()
-	key = hashlib.sha1(data + repr((cut, area, keep_small, 3)).encode()).hexdigest()[:16]
+	key = hashlib.sha1(data + repr((cut, area, keep_small, 4)).encode()).hexdigest()[:16]
 	ext = "webp"
 	CACHE.mkdir(exist_ok=True)
 	cached = CACHE / f"{key}.{ext}"
@@ -67,8 +69,10 @@ def _render(src: pathlib.Path, spec: dict) -> tuple[str, int, int]:
 			if cut:
 				warnings.append(f"{src.name}: no R5 wallpaper found, showing the whole screen")
 			out = im.convert("RGB")
-		out.thumbnail((1600, 1600), Image.LANCZOS)
-		out.save(cached, "WEBP", quality=90, method=6)
+		# Keep every pixel: screenshots are 1920 x 1080 from QEMU's frame
+		# buffer (r5os docs/SCREENSHOTS.md). A cut-out window is never made
+		# smaller, and WebP is lossless, so text stays as sharp as on screen.
+		out.save(cached, "WEBP", lossless=True, quality=100, method=6)
 	w, h = Image.open(cached).size
 	name = f"{spec['name']}-{src.stem.rsplit('-', 1)[-1]}-{key[:8]}.{ext}"
 	(OUT / "shots").mkdir(parents=True, exist_ok=True)
