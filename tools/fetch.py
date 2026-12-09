@@ -139,8 +139,39 @@ def fetch_release() -> None:
 		"sums": assets["SHA256SUMS"]["browser_download_url"] if "SHA256SUMS" in assets else "",
 		"sig": assets["SHA256SUMS.sig"]["browser_download_url"] if "SHA256SUMS.sig" in assets else "",
 	}
+	downloads = count_downloads()
+	if downloads is not None:
+		release["downloads"] = downloads
 	(DATA / "release.json").write_text(json.dumps(release), encoding="utf-8")
-	print("release:", release["title"], release["size"], "bytes")
+	print("release:", release["title"], release["size"], "bytes,", downloads, "downloads")
+
+
+def count_downloads() -> int | None:
+	"""How often the R5 ISO was downloaded, all published releases together.
+	GitHub counts every download of a release file; the pkg-* releases and
+	drafts are left out. None when GitHub does not answer."""
+	total = 0
+	for number in range(1, 11):
+		request = urllib.request.Request(
+			f"https://api.github.com/repos/{REPO}/releases?per_page=100&page={number}",
+			headers={"Accept": "application/vnd.github+json"})
+		token = os.environ.get("GH_TOKEN")
+		if token:
+			request.add_header("Authorization", f"Bearer {token}")
+		try:
+			with urllib.request.urlopen(request, timeout=30) as r:
+				releases = json.loads(r.read().decode("utf-8"))
+		except OSError as e:
+			print("could not count the downloads:", e)
+			return None
+		for release in releases:
+			if release.get("draft") or not release.get("tag_name", "").startswith("r5-"):
+				continue
+			total += sum(a.get("download_count", 0) for a in release.get("assets", [])
+				if a.get("name") == ISO_ASSET)
+		if len(releases) < 100:
+			break
+	return total
 
 
 def main() -> None:
