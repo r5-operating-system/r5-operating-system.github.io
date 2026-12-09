@@ -174,7 +174,7 @@ button2 = "Read what's new"
 [home.end_ready]
 kicker = "The end · for now"
 title = "Try it."
-text = "An early version is out for people who like to try new things. Put it on a USB stick and look around."
+text = "An early test version is out. Put it on a USB stick and look around."
 button = "★ Follow on GitHub"
 button2 = "Read what's new"
 
@@ -414,14 +414,14 @@ status = "Hardware acceleration runs on selected hardware. VirtualBox and QEMU a
 # The Download page once a release is published (data/release.json from tools/fetch.py).
 # The title is the release's own name, e.g. "R5 2026.1 Alpha 1 (Build 10100)".
 [download.ready]
-text = "An early version for people who like to try new things and tell us what breaks. Try R5 from a USB stick without changing anything on your computer. Installing works too, but back up your files first."
+text = "An early test version. Expect rough edges, and please tell us what breaks. Start R5 from a USB stick and you can look around without touching anything on your computer. You can install it on a disk too, but back up your files first."
 button = "Download"
 button2 = "Release notes and known limits"
 steps_title = "Make a USB stick"
 steps = [
-  "Download the file. You don't need to unpack it.",
-  "Open <a href=\"https://etcher.balena.io\">balenaEtcher</a>, choose the file and a USB stick of 4 GB or more, and click Flash. Rufus on Windows works too.",
-  "Start your computer from the stick. You may need to turn off Secure Boot first.",
+  "Download the file. Don't unpack it.",
+  "Open <a href=\"https://etcher.balena.io\">balenaEtcher</a>, pick the file and a USB stick of 4 GB or more, and click Flash. On Windows, Rufus works too.",
+  "Start your computer from the stick. If it won't start, turn off Secure Boot in your firmware settings.",
 ]
 date_label = "Released"
 check_label = "Check your download"
