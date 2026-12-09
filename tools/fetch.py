@@ -9,9 +9,11 @@ It needs the GitHub CLI (`gh`) for the pull requests. Without it, the old data/ 
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import subprocess
+import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -97,9 +99,54 @@ def fetch_r5book() -> None:
 		print("could not fetch the R5Book, keeping old copy:", getattr(e, "stderr", e))
 
 
+# The download: the newest published R5 release (not a draft, not one of the
+# pkg-* package pre-releases), as GitHub's "latest" names it.
+ISO_ASSET = "r5-os-anyboot-x86_64.iso.xz"
+
+
+def fetch_release() -> None:
+	request = urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases/latest",
+		headers={"Accept": "application/vnd.github+json"})
+	token = os.environ.get("GH_TOKEN")
+	if token:
+		request.add_header("Authorization", f"Bearer {token}")
+	try:
+		with urllib.request.urlopen(request, timeout=30) as r:
+			latest = json.loads(r.read().decode("utf-8"))
+	except urllib.error.HTTPError as e:
+		if e.code == 404:
+			# No release yet: the Download page says so.
+			(DATA / "release.json").write_text("{}", encoding="utf-8")
+			print("release: none published yet")
+		else:
+			print("could not fetch the latest release, keeping old data:", e)
+		return
+	except OSError as e:
+		print("could not fetch the latest release, keeping old data:", e)
+		return
+	assets = {a["name"]: a for a in latest.get("assets", [])}
+	iso = assets.get(ISO_ASSET)
+	if not latest.get("tag_name", "").startswith("r5-") or iso is None:
+		(DATA / "release.json").write_text("{}", encoding="utf-8")
+		print("release: the latest release has no", ISO_ASSET)
+		return
+	release = {
+		"tag": latest["tag_name"],
+		"title": latest.get("name") or latest["tag_name"],
+		"date": (latest.get("published_at") or "")[:10],
+		"page": latest.get("html_url", ""),
+		"size": iso["size"],
+		"sums": assets["SHA256SUMS"]["browser_download_url"] if "SHA256SUMS" in assets else "",
+		"sig": assets["SHA256SUMS.sig"]["browser_download_url"] if "SHA256SUMS.sig" in assets else "",
+	}
+	(DATA / "release.json").write_text(json.dumps(release), encoding="utf-8")
+	print("release:", release["title"], release["size"], "bytes")
+
+
 def main() -> None:
 	DATA.mkdir(exist_ok=True)
 	fetch_r5book()
+	fetch_release()
 	try:
 		(DATA / "WHATSNEW").write_text(raw("distro/WHATSNEW"), encoding="utf-8")
 		version = [ln for ln in raw("distro/VERSION").splitlines() if ln and not ln.startswith("#")][0].strip()
