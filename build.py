@@ -143,7 +143,7 @@ def page(path: str, title: str, body: str, active: str = "") -> None:
 {body}
 <footer><span>{esc(site['name'])} · {esc(VERSION)}</span><span class="sp"></span>
 <a class="bug" href="{site['report']}"><img src="/assets/img/bug.svg" alt="" width="18" height="18">{esc(site['report_label'])}</a><a href="{site['github']}">GitHub</a><a href="{site['r5book']}">R5Book</a><a href="{site['translate']}">Translate</a><a href="{site['github']}/blob/main/THIRD_PARTY_NOTICES.md">Credits</a><a href="{site['conduct']}">Code of conduct</a>
-<a href="{site['licenses']}">R5 code MIT · logo artwork GPL-3.0-or-later · Manrope OFL · bug icon Haiku MIT</a></footer>
+<a class="lic" href="{site['licenses']}">R5 code MIT · logo artwork GPL-3.0-or-later · Manrope OFL · bug icon Haiku MIT</a></footer>
 <script src="/assets/site.js?v={VERSION_STAMP}"></script>
 </body></html>
 """
