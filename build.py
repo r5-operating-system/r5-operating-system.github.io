@@ -161,6 +161,16 @@ def scene(sec: dict, right: bool = False) -> str:
 			f'<div class="stage">{shot(sec["shot"])}</div></section>')
 
 
+def hero_pill(hero: dict) -> str:
+	"""Before a release: the version and "not released yet". Once one is
+	published: a yellow button with the release's own name that opens the
+	Download page (owner, 10 Dec 2026)."""
+	if not RELEASE:
+		return f'<span class="pill">{esc(VERSION)} · {hero["pill"]}</span>'
+	name = RELEASE["title"].partition(" (")[0]
+	return f'<a class="pill out" href="/download/">{hero["pill_ready"].format(name=esc(name))}</a>'
+
+
 def build_home() -> None:
 	h = C["home"]
 	hero = h["hero"]
@@ -168,7 +178,7 @@ def build_home() -> None:
 	if hero.get("deskbar") and hero["deskbar"] in SHOTS:
 		extra += f'<div class="db">{shot(hero["deskbar"])}</div>'
 	body = (f'<section class="hero"><div class="txt"><div class="num">{hero["kicker"]}</div><h1>{hero["title"]}</h1>'
-			f'<p>{hero["text"]}</p><span class="pill">{esc(VERSION)} · {hero["pill_ready"] if RELEASE else hero["pill"]}</span></div>'
+			f'<p>{hero["text"]}</p>{hero_pill(hero)}</div>'
 			f'<div class="stage">{shot(hero["shot"])}{extra}</div></section>')
 	body += scene(h["graphics"], right=True)
 

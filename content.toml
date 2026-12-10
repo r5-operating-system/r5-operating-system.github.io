@@ -26,7 +26,7 @@ kicker = "R5 Operating System"
 title = "Same soul.<br>Fresh pixels."
 text = "An independent desktop built on Haiku. Fast, simple, yours, and finally a little bit flashy."
 pill = "not released yet"
-pill_ready = "early version out now"   # once a release is published
+pill_ready = "{name} is out · Download →"   # once a release is published: a button to /download/
 shot = "hero"              # the big window
 
 [home.graphics]
