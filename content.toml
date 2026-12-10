@@ -188,6 +188,41 @@ filters = ["Settings", "Look", "Install", "Apps", "Devices"]
 #   area     = [left, top, right, bottom] as fractions, to use only part of the screen.
 
 [[shot]]
+name = "welcome"
+caption = "Welcome — pick your language, then try R5 or install it."
+tags = ["Look", "Install"]
+
+[[shot]]
+name = "installer-disk"
+caption = "Installer — choose the disk for R5."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-account"
+caption = "Installer — make your own account before anything is copied."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-progress"
+caption = "Installer — copying R5 to the disk."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-done"
+caption = "Installer — R5 is installed, and the computer restarts by itself."
+tags = ["Install"]
+
+[[shot]]
+name = "recovery"
+caption = "Recovery — start from the recovery partition and sign in as an administrator to repair R5."
+tags = ["Install"]
+
+[[shot]]
+name = "signin"
+caption = "Sign in — choose your account and type your password."
+tags = ["Look"]
+
+[[shot]]
 name = "hero"
 caption = "Settings — every setting in one window."
 tags = ["Settings"]
@@ -198,8 +233,18 @@ caption = "Theme — pick a look, light or dark, and an accent colour."
 tags = ["Look"]
 
 [[shot]]
+name = "glassy"
+caption = "Glassy — the strongest glass effect, for windows and the Deskbar."
+tags = ["Look"]
+
+[[shot]]
 name = "tracker"
 caption = "Tracker — your own home folder, private to you."
+tags = ["Apps"]
+
+[[shot]]
+name = "tracker-archive"
+caption = "Archives — open a .tar or .zip like a folder and look inside."
 tags = ["Apps"]
 
 [[shot]]
@@ -229,7 +274,7 @@ tags = ["Look"]
 
 [[shot]]
 name = "vkquake2-first-start"
-caption = "vkQuake II — bring the demo or your own copy of the game."
+caption = "vkQuake II — bring the demo or your own copy of the game. Quake II © 1997–2001 id Software, Inc. Quake is a trademark of id Software / ZeniMax Media. R5 is not affiliated with them."
 tags = ["Apps"]
 
 [[shot]]
@@ -241,36 +286,6 @@ tags = ["Settings"]
 name = "whatsnew"
 caption = "What's new — every build, newest first."
 tags = ["Settings"]
-
-[[shot]]
-name = "welcome"
-caption = "Welcome — pick your language, then try R5 or install it."
-tags = ["Look", "Install"]
-
-[[shot]]
-name = "installer-disk"
-caption = "Installer — choose the disk for R5."
-tags = ["Install"]
-
-[[shot]]
-name = "installer-account"
-caption = "Installer — make your own account before anything is copied."
-tags = ["Install"]
-
-[[shot]]
-name = "installer-progress"
-caption = "Installer — copying R5 to the disk."
-tags = ["Install"]
-
-[[shot]]
-name = "installer-done"
-caption = "Installer — R5 is installed, and the computer restarts by itself."
-tags = ["Install"]
-
-[[shot]]
-name = "recovery"
-caption = "Recovery — start from the recovery partition and sign in as an administrator to repair R5."
-tags = ["Install"]
 
 [[shot]]
 name = "accounts"
@@ -330,6 +345,11 @@ tags = ["Devices"]
 [[shot]]
 name = "sound"
 caption = "MIDI Monitor — see what your keyboard sends."
+tags = ["Devices"]
+
+[[shot]]
+name = "devicemanager"
+caption = "Device Manager — every device in your computer, and its driver."
 tags = ["Devices"]
 
 # Screens for "Make it yours" (whole screen, not on the Screenshots page)
