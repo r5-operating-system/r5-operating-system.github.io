@@ -185,8 +185,8 @@ button2 = "Read what's new"
 
 [screenshots]
 kicker = "Screenshots"
-title = "Have a look around."
-text = "Real screenshots from R5, light and dark, pixel for pixel. Click one to see it big."
+title = "Take a look around."
+text = "Actual screenshots from R5, light and dark, pixel for pixel. Click any to view at full size."
 filters = ["Settings", "Look", "Install", "Apps", "Devices"]
 
 # One block per screenshot.
@@ -201,27 +201,27 @@ filters = ["Settings", "Look", "Install", "Apps", "Devices"]
 
 [[shot]]
 name = "welcome"
-caption = "Welcome — pick your language, then try R5 or install it."
+caption = "Welcome — choose your language, then try R5 or install it."
 tags = ["Look", "Install"]
 
 [[shot]]
 name = "installer-disk"
-caption = "Installer — choose the disk for R5."
+caption = "Installer — choose where to install R5."
 tags = ["Install"]
 
 [[shot]]
 name = "installer-account"
-caption = "Installer — make your own account before anything is copied."
+caption = "Installer — create your account before anything is copied."
 tags = ["Install"]
 
 [[shot]]
 name = "installer-progress"
-caption = "Installer — copying R5 to the disk."
+caption = "Installer — R5 is being copied to your disk."
 tags = ["Install"]
 
 [[shot]]
 name = "installer-done"
-caption = "Installer — R5 is installed, and the computer restarts by itself."
+caption = "Installer — all done. Your computer restarts by itself."
 tags = ["Install"]
 
 [[shot]]
@@ -231,17 +231,17 @@ tags = ["Install"]
 
 [[shot]]
 name = "signin"
-caption = "Sign in — choose your account and type your password."
+caption = "Sign in — pick your account and type your password."
 tags = ["Look"]
 
 [[shot]]
 name = "hero"
-caption = "Settings — every setting in one window."
+caption = "Settings — all your settings in one window."
 tags = ["Settings"]
 
 [[shot]]
 name = "theme"
-caption = "Theme — pick a look, light or dark, and an accent colour."
+caption = "Theme — light or dark, and an accent colour."
 tags = ["Look"]
 
 [[shot]]
@@ -256,52 +256,52 @@ tags = ["Apps"]
 
 [[shot]]
 name = "tracker-archive"
-caption = "Archives — open a .tar or .zip like a folder and look inside."
+caption = "Archives — open a .tar or .zip just like a folder."
 tags = ["Apps"]
 
 [[shot]]
 name = "writan"
-caption = "Writan — the new word processor."
+caption = "Writan — your new word processor."
 tags = ["Apps"]
 
 [[shot]]
 name = "writan-review"
-caption = "Writan — changes and comments while you review."
+caption = "Writan — review documents, add comments and track changes."
 tags = ["Apps"]
 
 [[shot]]
 name = "aomi"
-caption = "Aomi — the web browser, here on the R5 website."
+caption = "Aomi — R5's own web browser, here on the R5 website."
 tags = ["Apps"]
 
 [[shot]]
 name = "terminal"
-caption = "Terminal — the same shell you know from Haiku."
+caption = "Terminal — the familiar Haiku shell, ready when you need it."
 tags = ["Apps"]
 
 [[shot]]
 name = "vulkan"
-caption = "VulkanTeapot — a Vulkan program next to About R5."
+caption = "VulkanTeapot — a Vulkan demo next to About R5."
 tags = ["Look"]
 
 [[shot]]
 name = "vkquake2-first-start"
-caption = "vkQuake II — bring the demo or your own copy of the game. Quake II © 1997–2001 id Software, Inc. Quake is a trademark of id Software / ZeniMax Media. R5 is not affiliated with them."
+caption = "vkQuake II — try the demo or bring your own copy of the game. Quake II © 1997–2001 id Software, Inc. Quake is a trademark of id Software / ZeniMax Media. R5 is not affiliated with them."
 tags = ["Apps"]
 
 [[shot]]
 name = "about"
-caption = "About R5 — version, credits and licenses."
+caption = "About R5 — version, credits and licences."
 tags = ["Settings"]
 
 [[shot]]
 name = "whatsnew"
-caption = "What's new — every build, newest first."
+caption = "What's new — every build, newest at the top."
 tags = ["Settings"]
 
 [[shot]]
 name = "accounts"
-caption = "Users and Accounts — everyone gets their own account and home."
+caption = "Users and Accounts — everyone gets their own account and home folder."
 tags = ["Settings"]
 
 [[shot]]
@@ -311,12 +311,12 @@ tags = ["Settings"]
 
 [[shot]]
 name = "desktop-deskbar"
-caption = "Desktop and Deskbar — where the bar sits and how it behaves."
+caption = "Desktop and Deskbar — where the Deskbar sits and how it behaves."
 tags = ["Look"]
 
 [[shot]]
 name = "wallpaper"
-caption = "Wallpaper — set the background of your desktop."
+caption = "Wallpaper — pick your favourite background."
 tags = ["Look"]
 
 [[shot]]
@@ -326,7 +326,7 @@ tags = ["Settings"]
 
 [[shot]]
 name = "information"
-caption = "Information — processor, memory, graphics and disks at a glance."
+caption = "Information — processor, memory, graphics and storage at a glance."
 tags = ["Settings"]
 
 [[shot]]
@@ -341,7 +341,7 @@ tags = ["Settings"]
 
 [[shot]]
 name = "wifi"
-caption = "Wi-Fi — join a network."
+caption = "Wi-Fi — find a network and connect."
 tags = ["Settings"]
 
 [[shot]]
@@ -351,17 +351,17 @@ tags = ["Devices"]
 
 [[shot]]
 name = "controllers"
-caption = "Game controllers — test buttons, sticks and rumble."
+caption = "Game controllers — test buttons, sticks and vibration."
 tags = ["Devices"]
 
 [[shot]]
 name = "sound"
-caption = "MIDI Monitor — see what your keyboard sends."
+caption = "MIDI Monitor — see exactly what your MIDI keyboard sends."
 tags = ["Devices"]
 
 [[shot]]
 name = "devicemanager"
-caption = "Device Manager — every device in your computer, and its driver."
+caption = "Device Manager — every device in your computer, and the driver it uses."
 tags = ["Devices"]
 
 # Screens for "Make it yours" (whole screen, not on the Screenshots page)
