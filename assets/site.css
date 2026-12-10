@@ -162,3 +162,7 @@ details.older summary{cursor:pointer;padding:24px 0;color:var(--mute);font-weigh
 .get:has(.btn:hover,.btn:focus-visible) .pebble{animation:wobble .7s ease-out}
 @keyframes wobble{0%{transform:scale(1)}25%{transform:scale(1.12,.88)}50%{transform:scale(.94,1.06)}75%{transform:scale(1.03,.97)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.get .pebble{animation:none}}
+/* Download: the own-risk notice beside the download button */
+.risk{margin-top:28px;max-width:720px;padding:18px 22px;border:2px solid var(--tab);border-radius:12px}
+.risk b{display:block;font-size:18px;margin-bottom:6px}
+.risk p{margin:0;color:var(--mute)}

@@ -369,6 +369,7 @@ def build_download() -> None:
 			f'srcset="/assets/img/r5-symbol-128.png 2x, /assets/img/r5-symbol-256.png 4x" alt="">'
 			f'<a class="btn" href="{C["site"]["github"]}/releases">{d["button"]}</a>'
 			f'<a class="btn o" href="/whats-new/">{d["button2"]}</a></div>'
+			+ (f'<div class="risk"><b>{d["risk_title"]}</b><p>{d["risk"]}</p></div>' if d.get("risk") else '') +
 			f'<div class="status"><div><b><span class="dot"></span>{d["status_label"]}</b><span>{d["status"]}</span></div></div></main>')
 	page("/download/", "Download", body, "/download/")
 

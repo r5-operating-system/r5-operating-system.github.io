@@ -466,6 +466,8 @@ title = "Not yet."
 text = "Honest answer: there is no download today. R5 is tested build by build. When it is ready for you, this page gets a big yellow button."
 button = "★ Watch releases on GitHub"
 button2 = "See what's new"
+risk_title = "Use at your own risk"
+risk = "R5 Alpha 1 is an early test version for people who like to try new things. It comes as is, without any warranty. Installing erases the disk you choose, and everything on it. Make a backup first, or try R5 from the stick without installing. Use a computer you can spare, not the one you depend on."
 status_label = "Runs today"
 status = "Hardware acceleration runs On Selected Hardware. VirtualBox and QEMU are supported."
 
