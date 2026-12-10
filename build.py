@@ -204,6 +204,8 @@ def build_home() -> None:
 	for it in f["item"]:
 		thumb = f'<div class="thumb">{shot(it["shot"])}</div>' if all_shots else ""
 		items.append(f'<div>{thumb}<b>{it["title"]}</b>{it["text"]}</div>')
+	body += scene(h["aomi"])
+	body += scene(h["writan"], right=True)
 	body += (f'<section class="features"><div class="num">{f["kicker"]}</div><h2>{f["title"]}</h2>'
 			 f'<div class="grid">{"".join(items)}</div></section>')
 
