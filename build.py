@@ -351,7 +351,7 @@ def build_download() -> None:
 		build = build.rstrip(")")
 		steps = "".join(f"<li>{s}</li>" for s in ready["steps"])
 		files = "".join(f'<a href="{esc(r[k])}">{esc(n)}</a> ' for k, n in (("sums", "SHA256SUMS"), ("sig", "SHA256SUMS.sig")) if r.get(k))
-		body = (f'<main class="page"><div class="num">{d["kicker"]}</div><p class="egg">{esc(name)}</p>'
+		body = (f'<main class="page"><div class="num">{d["kicker"]}</div><p class="egg rel">{esc(name)}</p>'
 				+ (f'<p class="hint" style="margin-top:12px">{esc(build)}</p>' if build else "")
 				+ f'<p class="lead" style="margin-top:20px">{ready["text"]}</p>'
 				f'<a class="btn" href="{esc(link)}">{ready["button"]} · {size_mb} MB</a>'
