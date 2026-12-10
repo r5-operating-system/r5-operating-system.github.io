@@ -131,12 +131,12 @@ def page(path: str, title: str, body: str, active: str = "") -> None:
 <meta name="description" content="{esc(site['description'])}">
 <meta property="og:title" content="{esc(full_title)}"><meta property="og:description" content="{esc(site['description'])}">
 <meta property="og:image" content="https://r5-operating-system.github.io{og}">
-<link rel="icon" href="/assets/img/r5-symbol.svg" type="image/svg+xml"><link rel="icon" href="/assets/img/r5-symbol-32.png" sizes="32x32">
+<link rel="icon" href="/assets/img/r5-symbol-32.png" sizes="32x32"><link rel="icon" href="/assets/img/r5-symbol-64.png" sizes="64x64">
 <link rel="preload" href="/assets/fonts/manrope-bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VERSION_STAMP}">
 <script>try{{if(localStorage.r5mode==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
 </head><body>
-<nav><a class="brand" href="/"><img src="/assets/img/r5-symbol-64.png" alt="">{esc(site['name'])}</a><span class="sp"></span>
+<nav><a class="brand" href="/"><img src="/assets/img/r5-symbol-64.png" srcset="/assets/img/r5-symbol-128.png 2x" alt="">{esc(site['name'])}</a><span class="sp"></span>
 <div class="links">{links}</div>
 <div class="mode" role="group" aria-label="Colour mode"><button data-m="dark" class="on">Dark</button><button data-m="light">Light</button></div>
 <button class="menu" aria-label="Menu">☰</button></nav>
@@ -332,8 +332,10 @@ def build_download() -> None:
 	d = C["download"]
 	body = (f'<main class="page"><div class="num">{d["kicker"]}</div><p class="egg">{d["title"]}</p>'
 			f'<p class="lead" style="margin-top:20px">{d["text"]}</p>'
+			f'<div class="get"><img class="pebble" src="/assets/img/r5-symbol-64.png" '
+			f'srcset="/assets/img/r5-symbol-128.png 2x, /assets/img/r5-symbol-256.png 4x" alt="">'
 			f'<a class="btn" href="{C["site"]["github"]}/releases">{d["button"]}</a>'
-			f'<a class="btn o" href="/whats-new/">{d["button2"]}</a>'
+			f'<a class="btn o" href="/whats-new/">{d["button2"]}</a></div>'
 			f'<div class="status"><div><b><span class="dot"></span>{d["status_label"]}</b><span>{d["status"]}</span></div></div></main>')
 	page("/download/", "Download", body, "/download/")
 
