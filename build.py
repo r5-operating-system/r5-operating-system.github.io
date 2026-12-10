@@ -248,7 +248,10 @@ def build_shots() -> None:
 					f'<figcaption>{capt}</figcaption></figure>')
 	body = (f'<main class="page"><div class="num">{s["kicker"]}</div><h2>{s["title"]}</h2><p>{s["text"]}</p>'
 			f'<div class="tabs">{tabs}</div><div class="gallery">{"".join(figs)}</div></main>'
-			f'<div class="box"><img alt=""></div>')
+			f'<div class="box"><button class="nav prev" aria-label="Previous screenshot">&#8249;</button>'
+			f'<figure><img alt=""><figcaption></figcaption></figure>'
+			f'<button class="nav next" aria-label="Next screenshot">&#8250;</button>'
+			f'<button class="close" aria-label="Close">&#215;</button></div>')
 	page("/screenshots/", "Screenshots", body, "/screenshots/")
 
 
