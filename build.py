@@ -49,11 +49,13 @@ SHOTS: dict[str, dict] = {}
 
 
 def _render(src: pathlib.Path, spec: dict) -> tuple[str, int, int]:
-	cut = spec.get("cut", True)
+	# The whole desktop by default (owner, 9 Dec 2026): a shot is cut out
+	# only when content.toml says cut = true.
+	cut = spec.get("cut", False)
 	area = spec.get("area")
 	keep_small = spec.get("keep_small", False)
 	data = src.read_bytes()
-	key = hashlib.sha1(data + repr((cut, area, keep_small, 3)).encode()).hexdigest()[:16]
+	key = hashlib.sha1(data + repr((cut, area, keep_small, 4)).encode()).hexdigest()[:16]
 	ext = "webp"
 	CACHE.mkdir(exist_ok=True)
 	cached = CACHE / f"{key}.{ext}"
@@ -67,8 +69,10 @@ def _render(src: pathlib.Path, spec: dict) -> tuple[str, int, int]:
 			if cut:
 				warnings.append(f"{src.name}: no R5 wallpaper found, showing the whole screen")
 			out = im.convert("RGB")
-		out.thumbnail((1600, 1600), Image.LANCZOS)
-		out.save(cached, "WEBP", quality=90, method=6)
+		# Keep every pixel: screenshots are 1920 x 1080 from QEMU's frame
+		# buffer (r5os docs/SCREENSHOTS.md). A cut-out window is never made
+		# smaller, and WebP is lossless, so text stays as sharp as on screen.
+		out.save(cached, "WEBP", lossless=True, quality=100, method=6)
 	w, h = Image.open(cached).size
 	name = f"{spec['name']}-{src.stem.rsplit('-', 1)[-1]}-{key[:8]}.{ext}"
 	(OUT / "shots").mkdir(parents=True, exist_ok=True)
@@ -127,19 +131,19 @@ def page(path: str, title: str, body: str, active: str = "") -> None:
 <meta name="description" content="{esc(site['description'])}">
 <meta property="og:title" content="{esc(full_title)}"><meta property="og:description" content="{esc(site['description'])}">
 <meta property="og:image" content="https://r5-operating-system.github.io{og}">
-<link rel="icon" href="/assets/img/r5-symbol.svg" type="image/svg+xml"><link rel="icon" href="/assets/img/r5-symbol-32.png" sizes="32x32">
+<link rel="icon" href="/assets/img/r5-symbol-32.png" sizes="32x32"><link rel="icon" href="/assets/img/r5-symbol-64.png" sizes="64x64">
 <link rel="preload" href="/assets/fonts/manrope-bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VERSION_STAMP}">
 <script>try{{if(localStorage.r5mode==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
 </head><body>
-<nav><a class="brand" href="/"><img src="/assets/img/r5-symbol-64.png" alt="">{esc(site['name'])}</a><span class="sp"></span>
+<nav><a class="brand" href="/"><img src="/assets/img/r5-symbol-64.png" srcset="/assets/img/r5-symbol-128.png 2x" alt="">{esc(site['name'])}</a><span class="sp"></span>
 <div class="links">{links}</div>
 <div class="mode" role="group" aria-label="Colour mode"><button data-m="dark" class="on">Dark</button><button data-m="light">Light</button></div>
 <button class="menu" aria-label="Menu">☰</button></nav>
 {body}
 <footer><span>{esc(site['name'])} · {esc(VERSION)}</span><span class="sp"></span>
-<a href="{site['github']}">GitHub</a><a href="{site['r5book']}">R5Book</a><a href="{site['translate']}">Translate</a><a href="{site['github']}/blob/main/THIRD_PARTY_NOTICES.md">Credits</a>
-<span>R5 code MIT · logo artwork GPL-3.0-or-later · Manrope OFL</span></footer>
+<a href="{site['github']}">GitHub</a><a href="{site['r5book']}">R5Book</a><a href="{site['translate']}">Translate</a><a href="{site['github']}/blob/main/THIRD_PARTY_NOTICES.md">Credits</a><a href="{site['conduct']}">Code of conduct</a>
+<a href="{site['licenses']}">R5 code MIT · logo artwork GPL-3.0-or-later · Manrope OFL</a></footer>
 <script src="/assets/site.js?v={VERSION_STAMP}"></script>
 </body></html>
 """
@@ -200,6 +204,8 @@ def build_home() -> None:
 	for it in f["item"]:
 		thumb = f'<div class="thumb">{shot(it["shot"])}</div>' if all_shots else ""
 		items.append(f'<div>{thumb}<b>{it["title"]}</b>{it["text"]}</div>')
+	body += scene(h["aomi"])
+	body += scene(h["writan"], right=True)
 	body += (f'<section class="features"><div class="num">{f["kicker"]}</div><h2>{f["title"]}</h2>'
 			 f'<div class="grid">{"".join(items)}</div></section>')
 
@@ -246,7 +252,10 @@ def build_shots() -> None:
 					f'<figcaption>{capt}</figcaption></figure>')
 	body = (f'<main class="page"><div class="num">{s["kicker"]}</div><h2>{s["title"]}</h2><p>{s["text"]}</p>'
 			f'<div class="tabs">{tabs}</div><div class="gallery">{"".join(figs)}</div></main>'
-			f'<div class="box"><img alt=""></div>')
+			f'<div class="box"><button class="nav prev" aria-label="Previous screenshot">&#8249;</button>'
+			f'<figure><img alt=""><figcaption></figcaption></figure>'
+			f'<button class="nav next" aria-label="Next screenshot">&#8250;</button>'
+			f'<button class="close" aria-label="Close">&#215;</button></div>')
 	page("/screenshots/", "Screenshots", body, "/screenshots/")
 
 
@@ -356,8 +365,10 @@ def build_download() -> None:
 		return
 	body = (f'<main class="page"><div class="num">{d["kicker"]}</div><p class="egg">{d["title"]}</p>'
 			f'<p class="lead" style="margin-top:20px">{d["text"]}</p>'
+			f'<div class="get"><img class="pebble" src="/assets/img/r5-symbol-64.png" '
+			f'srcset="/assets/img/r5-symbol-128.png 2x, /assets/img/r5-symbol-256.png 4x" alt="">'
 			f'<a class="btn" href="{C["site"]["github"]}/releases">{d["button"]}</a>'
-			f'<a class="btn o" href="/whats-new/">{d["button2"]}</a>'
+			f'<a class="btn o" href="/whats-new/">{d["button2"]}</a></div>'
 			f'<div class="status"><div><b><span class="dot"></span>{d["status_label"]}</b><span>{d["status"]}</span></div></div></main>')
 	page("/download/", "Download", body, "/download/")
 
