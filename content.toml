@@ -78,7 +78,7 @@ text = "Pick a Deskbar and a window style and watch the screen change, the same 
 
 [home.aomi]
 kicker = "03 · Native apps"
-title = "Aomi. A browser made for R5."
+title = "Aomi, built for the future."
 text = "Aomi is a native R5 app, so its windows, menus and settings behave like the rest of your desktop. Underneath, the Servo engine loads the pages. Downloads open in a window of their own, and sites with a dark mode switch along with you. It's still experimental, so WebPositive stays installed too."
 shot = "aomi"
 
