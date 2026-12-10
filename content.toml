@@ -392,7 +392,7 @@ gallery = false
 [whatsnew]
 kicker = "What's new"
 title = "Fresh out of the oven."
-text = "Every build of R5, newest first. Written for people, not for compilers. These builds are for testing; there is no download yet."
+text = "R5 builds, latest first. Written for humans, not for machines. These are early test builds."
 tab1 = "Highlights"
 tab2 = "What have we been up to?"
 changes_title = "What have we been up to?"
