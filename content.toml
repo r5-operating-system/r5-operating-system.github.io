@@ -185,8 +185,8 @@ button2 = "Read what's new"
 
 [screenshots]
 kicker = "Screenshots"
-title = "Have a look around."
-text = "Real screenshots from R5, light and dark, pixel for pixel. Click one to see it big."
+title = "Take a look around."
+text = "Actual screenshots from R5, light and dark, pixel for pixel. Click any to view at full size."
 filters = ["Settings", "Look", "Install", "Apps", "Devices"]
 
 # One block per screenshot.
