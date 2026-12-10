@@ -112,7 +112,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
 .gallery figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 .gallery figcaption b{color:var(--fg)}
 .box{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50;padding:4vw;cursor:zoom-out}
-.box.on{display:grid}.box img{max-height:90vh;width:auto}
+.box.on{display:grid}.box figure{margin:0;cursor:default;text-align:center}.box img{max-height:84vh;width:auto;max-width:100%}.box figcaption{color:#ddd;font-size:15px;margin-top:12px}.box figcaption b{color:#fff}.box .nav,.box .close{position:absolute;border:0;background:#fff2;color:#fff;cursor:pointer;border-radius:50%;width:48px;height:48px;font-size:30px;line-height:1;display:grid;place-items:center}.box .nav:hover,.box .close:hover{background:#fff4}.box .prev{left:2vw;top:50%;transform:translateY(-50%)}.box .next{right:2vw;top:50%;transform:translateY(-50%)}.box .close{top:2vw;right:2vw;font-size:26px}
 .builds{border-top:1px solid var(--line)}
 .build{display:grid;grid-template-columns:150px 1fr 300px;gap:30px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start}
 .build .n{font-size:34px;font-weight:800;letter-spacing:-.02em}
