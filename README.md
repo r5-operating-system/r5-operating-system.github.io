@@ -53,6 +53,7 @@ the same one as in [r5os](https://github.com/r5-operating-system/r5os/blob/main/
   MIT, see [`LICENSE`](LICENSE).
 - R5 logo (`assets/img/r5-symbol*`): R5 artwork, GPL-3.0-or-later.
 - Manrope (`assets/fonts/`): SIL Open Font License 1.1, see `assets/fonts/OFL.txt`.
+- Bug icon (`assets/img/bug.svg`): Haiku's Misc_Bug icon, MIT, converted to SVG.
 - Screenshots show R5; they follow the licences of what they show.
 - `data/` and the R5Book are fetched from r5os and keep the licences they have there.
 - `CODE_OF_CONDUCT.md`: the Contributor Covenant 2.1, under
