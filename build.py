@@ -356,6 +356,7 @@ def build_download() -> None:
 				+ f'<p class="lead" style="margin-top:20px">{ready["text"]}</p>'
 				f'<a class="btn" href="{esc(link)}">{ready["button"]} · {size_mb} MB</a>'
 				f'<a class="btn o" href="{esc(r["page"])}">{ready["button2"]}</a>'
+				+ (f'<div class="risk"><b>{d["risk_title"]}</b><p>{d["risk"]}</p></div>' if d.get("risk") else '') +
 				f'<h3 style="margin-top:50px;font-size:28px">{ready["steps_title"]}</h3><ol class="steps">{steps}</ol>'
 				f'<div class="status"><div><b>{ready["date_label"]}</b><span>{esc(r["date"])}</span></div>'
 				f'<div><b>{ready["check_label"]}</b><span>{ready["check_text"]} {files}</span></div>'
