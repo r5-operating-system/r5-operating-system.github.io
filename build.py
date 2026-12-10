@@ -161,6 +161,16 @@ def scene(sec: dict, right: bool = False) -> str:
 			f'<div class="stage">{shot(sec["shot"])}</div></section>')
 
 
+def hero_pill(hero: dict) -> str:
+	"""Before a release: the version and "not released yet". Once one is
+	published: a yellow button with the release's own name that opens the
+	Download page (owner, 10 Dec 2026)."""
+	if not RELEASE:
+		return f'<span class="pill">{esc(VERSION)} · {hero["pill"]}</span>'
+	name = RELEASE["title"].partition(" (")[0]
+	return f'<a class="pill out" href="/download/">{hero["pill_ready"].format(name=esc(name))}</a>'
+
+
 def build_home() -> None:
 	h = C["home"]
 	hero = h["hero"]
@@ -168,7 +178,7 @@ def build_home() -> None:
 	if hero.get("deskbar") and hero["deskbar"] in SHOTS:
 		extra += f'<div class="db">{shot(hero["deskbar"])}</div>'
 	body = (f'<section class="hero"><div class="txt"><div class="num">{hero["kicker"]}</div><h1>{hero["title"]}</h1>'
-			f'<p>{hero["text"]}</p><span class="pill">{esc(VERSION)} · {hero["pill"]}</span></div>'
+			f'<p>{hero["text"]}</p>{hero_pill(hero)}</div>'
 			f'<div class="stage">{shot(hero["shot"])}{extra}</div></section>')
 	body += scene(h["graphics"], right=True)
 
@@ -225,8 +235,10 @@ def build_home() -> None:
 				 f'<p>{n["text"]}</p><p><span class="soon">{n["soon"]}</span></p>'
 				 f'<a class="btn" href="{C["site"]["github"]}">{n["button"]}</a></div></section>')
 
-	e = h["end"]
+	e = h["end_ready"] if RELEASE else h["end"]
+	count = downloads_text(e) if RELEASE else ""
 	body += (f'<section class="end"><div><div class="num">{e["kicker"]}</div><h2>{e["title"]}</h2><p>{e["text"]}</p>'
+			 + (f'<p class="hint">{count}</p>' if count else "") +
 			 f'<a class="btn" href="{C["site"]["github"]}">{e["button"]}</a>'
 			 f'<a class="btn o" href="/whats-new/">{e["button2"]}</a></div></section>')
 
@@ -330,14 +342,47 @@ def build_developers() -> None:
 	page("/developers/", "Developers", body, "/developers/")
 
 
+def downloads_text(texts: dict) -> str:
+	"""'Downloaded 1,234 times so far', from release.json; empty without a count."""
+	n = RELEASE.get("downloads")
+	if not isinstance(n, int):
+		return ""
+	return texts["downloads_one"] if n == 1 else texts["downloads"].format(n=f"{n:,}")
+
+
 def build_download() -> None:
 	d = C["download"]
+	if RELEASE:
+		r, ready = RELEASE, d["ready"]
+		link = f'{C["site"]["github"]}/releases/latest/download/{ISO_ASSET}'
+		size_mb = round(r["size"] / 1e6)
+		# "R5 2026.1 Alpha 1 (Build 10100)": the name big, the build small.
+		name, _, build = r["title"].partition(" (")
+		build = build.rstrip(")")
+		steps = "".join(f"<li>{s}</li>" for s in ready["steps"])
+		files = "".join(f'<a href="{esc(r[k])}">{esc(n)}</a> ' for k, n in (("sums", "SHA256SUMS"), ("sig", "SHA256SUMS.sig")) if r.get(k))
+		body = (f'<main class="page"><div class="num">{d["kicker"]}</div><p class="egg rel">{esc(name)}</p>'
+				+ (f'<p class="hint" style="margin-top:12px">{esc(build)}</p>' if build else "")
+				+ f'<p class="lead" style="margin-top:20px">{ready["text"]}</p>'
+				f'<div class="get"><img class="pebble" src="/assets/img/r5-symbol-64.png" '
+				f'srcset="/assets/img/r5-symbol-128.png 2x, /assets/img/r5-symbol-256.png 4x" alt="">'
+				f'<a class="btn" href="{esc(link)}">{ready["button"]} · {size_mb} MB</a>'
+				f'<a class="btn o" href="{esc(r["page"])}">{ready["button2"]}</a></div>'
+				+ (f'<div class="risk"><b>{d["risk_title"]}</b><p>{d["risk"]}</p></div>' if d.get("risk") else '') +
+				f'<h3 style="margin-top:50px;font-size:28px">{ready["steps_title"]}</h3><ol class="steps">{steps}</ol>'
+				f'<div class="status"><div><b>{ready["date_label"]}</b><span>{esc(r["date"])}</span></div>'
+				f'<div><b>{ready["check_label"]}</b><span>{ready["check_text"]} {files}</span></div>'
+				+ (f'<div><b>{ready["downloads_label"]}</b><span>{downloads_text(ready)}</span></div>' if downloads_text(ready) else "") +
+				f'<div><b><span class="dot"></span>{d["status_label"]}</b><span>{d["status"]}</span></div></div></main>')
+		page("/download/", "Download", body, "/download/")
+		return
 	body = (f'<main class="page"><div class="num">{d["kicker"]}</div><p class="egg">{d["title"]}</p>'
 			f'<p class="lead" style="margin-top:20px">{d["text"]}</p>'
 			f'<div class="get"><img class="pebble" src="/assets/img/r5-symbol-64.png" '
 			f'srcset="/assets/img/r5-symbol-128.png 2x, /assets/img/r5-symbol-256.png 4x" alt="">'
 			f'<a class="btn" href="{C["site"]["github"]}/releases">{d["button"]}</a>'
 			f'<a class="btn o" href="/whats-new/">{d["button2"]}</a></div>'
+			+ (f'<div class="risk"><b>{d["risk_title"]}</b><p>{d["risk"]}</p></div>' if d.get("risk") else '') +
 			f'<div class="status"><div><b><span class="dot"></span>{d["status_label"]}</b><span>{d["status"]}</span></div></div></main>')
 	page("/download/", "Download", body, "/download/")
 
@@ -389,10 +434,12 @@ def build_404() -> None:
 # ------------------------------------------------------------ main
 
 def main() -> None:
-	global VERSION, VERSION_STAMP
+	global VERSION, VERSION_STAMP, RELEASE
 	vfile = ROOT / "data" / "version.json"
 	v = json.loads(vfile.read_text()) if vfile.exists() else {"version": C["site"]["version"], "build": ""}
 	VERSION = f"{v['version']} · Build {v['build']}" if v.get("build") else v["version"]
+	rfile = ROOT / "data" / "release.json"
+	RELEASE = json.loads(rfile.read_text()) if rfile.exists() else {}
 	VERSION_STAMP = hashlib.sha1(((ROOT / "assets" / "site.css").read_bytes()
 								 + (ROOT / "assets" / "site.js").read_bytes())).hexdigest()[:8]
 	if OUT.exists():
@@ -418,5 +465,9 @@ def main() -> None:
 
 VERSION = ""
 VERSION_STAMP = ""
+# The newest published release (data/release.json, written by tools/fetch.py);
+# empty while there is none, and then the site says "not yet".
+RELEASE: dict = {}
+ISO_ASSET = "r5-os-anyboot-x86_64.iso.xz"
 if __name__ == "__main__":
 	main()
