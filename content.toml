@@ -175,7 +175,7 @@ button2 = "Read what's new"
 kicker = "Screenshots"
 title = "Have a look around."
 text = "Real screenshots from R5, light and dark, pixel for pixel. Click one to see it big."
-filters = ["Settings", "Look", "Apps", "Devices"]
+filters = ["Settings", "Look", "Install", "Apps", "Devices"]
 
 # One block per screenshot.
 #   name     = the file name in screenshots/ without .png.
@@ -245,7 +245,32 @@ tags = ["Settings"]
 [[shot]]
 name = "welcome"
 caption = "Welcome — pick your language, then try R5 or install it."
-tags = ["Look"]
+tags = ["Look", "Install"]
+
+[[shot]]
+name = "installer-disk"
+caption = "Installer — choose the disk for R5."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-account"
+caption = "Installer — make your own account before anything is copied."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-progress"
+caption = "Installer — copying R5 to the disk."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-done"
+caption = "Installer — R5 is installed, and the computer restarts by itself."
+tags = ["Install"]
+
+[[shot]]
+name = "recovery"
+caption = "Recovery — start from the recovery partition and sign in as an administrator to repair R5."
+tags = ["Install"]
 
 [[shot]]
 name = "accounts"
