@@ -354,8 +354,10 @@ def build_download() -> None:
 		body = (f'<main class="page"><div class="num">{d["kicker"]}</div><p class="egg rel">{esc(name)}</p>'
 				+ (f'<p class="hint" style="margin-top:12px">{esc(build)}</p>' if build else "")
 				+ f'<p class="lead" style="margin-top:20px">{ready["text"]}</p>'
+				f'<div class="get"><img class="pebble" src="/assets/img/r5-symbol-64.png" '
+				f'srcset="/assets/img/r5-symbol-128.png 2x, /assets/img/r5-symbol-256.png 4x" alt="">'
 				f'<a class="btn" href="{esc(link)}">{ready["button"]} · {size_mb} MB</a>'
-				f'<a class="btn o" href="{esc(r["page"])}">{ready["button2"]}</a>'
+				f'<a class="btn o" href="{esc(r["page"])}">{ready["button2"]}</a></div>'
 				+ (f'<div class="risk"><b>{d["risk_title"]}</b><p>{d["risk"]}</p></div>' if d.get("risk") else '') +
 				f'<h3 style="margin-top:50px;font-size:28px">{ready["steps_title"]}</h3><ol class="steps">{steps}</ol>'
 				f'<div class="status"><div><b>{ready["date_label"]}</b><span>{esc(r["date"])}</span></div>'
