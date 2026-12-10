@@ -25,7 +25,6 @@ title = "Same soul.<br>Fresh pixels."
 text = "An independent desktop built on Haiku. Fast, simple, yours, and finally a little bit flashy."
 pill = "not released yet"
 shot = "hero"              # the big window
-extra = "signin"           # small window in front (optional)
 deskbar = "hero-deskbar"   # the Deskbar at the top right (optional)
 
 [home.graphics]
@@ -83,12 +82,12 @@ title = "The short version."
   [[home.features.item]]
   title = "A fresh new look."
   text = "A fresh visual identity gives R5 a more modern feel. Softer corners, beautiful frosted glass and a dark mode that feels right at home. With three styles to choose from — Quiet, Balanced and Glassy — there's room to make it your own."
-  shot = "look"
+  shot = "theme"
 
   [[home.features.item]]
   title = "Graphics in motion."
   text = "Your graphics card is doing more of the heavy lifting, bringing the desktop to life through GPU-accelerated rendering. Under the hood, Skia, Vulkan via RADV and OpenGL make it happen. Games can now draw with Vulkan too, On Selected Hardware."
-  shot = "effects"
+  shot = "vulkan"
 
   [[home.features.item]]
   title = "Everything in one place."
@@ -98,7 +97,7 @@ title = "The short version."
   [[home.features.item]]
   title = "Make yourself at home."
   text = "Everyone gets their own account, files and space, with a proper sign-in screen and screen locking. Switch between people without closing a thing, lend your computer with a Guest account that cleans up after itself, and swap files in the Shared folder."
-  shot = "signin"
+  shot = "tracker"
 
   [[home.features.item]]
   title = "You're in charge."
@@ -133,7 +132,7 @@ title = "The short version."
   [[home.features.item]]
   title = "Same soul. Even better."
   text = "Your favourite Haiku applications keep working with the same APIs. No migration, no compatibility headaches. Just the apps you love, on a better desktop."
-  shot = "apps"
+  shot = "terminal"
 
 [home.play]
 kicker = "04 · Play"
@@ -174,8 +173,8 @@ button2 = "Read what's new"
 [screenshots]
 kicker = "Screenshots"
 title = "Have a look around."
-text = "Real screenshots from R5. Click one to see it big."
-filters = ["Settings", "Look", "Devices"]
+text = "Real screenshots from R5, light and dark, pixel for pixel. Click one to see it big."
+filters = ["Settings", "Look", "Apps", "Devices"]
 
 # One block per screenshot.
 #   name     = the file name in screenshots/ without .png.
@@ -183,7 +182,8 @@ filters = ["Settings", "Look", "Devices"]
 #   caption  = the line under the picture ("Title — text").
 #   tags     = which filter buttons show it.
 #   gallery  = false hides it from the Screenshots page (still usable on Home).
-#   cut      = false keeps the whole screen instead of cutting out the windows.
+#   cut      = true cuts out the windows; without it the whole desktop shows
+#              (owner, 9 Dec 2026), pixel for pixel.
 #   area     = [left, top, right, bottom] as fractions, to use only part of the screen.
 
 [[shot]]
@@ -192,39 +192,58 @@ caption = "Settings — every setting in one window."
 tags = ["Settings"]
 
 [[shot]]
-name = "signin"
-caption = "Sign in — your own account and home folder."
-tags = ["Look"]
-area = [0.31, 0.22, 0.70, 0.74]   # only the middle: the sign-in screen has a lighter band at the top
-
-[[shot]]
 name = "theme"
-caption = "Theme — pick a look, an accent, and how much glass."
+caption = "Theme — pick a look, light or dark, and an accent colour."
 tags = ["Look"]
 
 [[shot]]
-name = "controllers"
-caption = "Game controllers — test buttons, sticks and rumble."
-tags = ["Devices"]
+name = "tracker"
+caption = "Tracker — your own home folder, private to you."
+tags = ["Apps"]
 
 [[shot]]
-name = "about"
-caption = "About R5 — next to Settings."
-tags = ["Look"]
+name = "writan"
+caption = "Writan — the new word processor."
+tags = ["Apps"]
+
+[[shot]]
+name = "writan-review"
+caption = "Writan — changes and comments while you review."
+tags = ["Apps"]
+
+[[shot]]
+name = "aomi"
+caption = "Aomi — the web browser, here on the R5 website."
+tags = ["Apps"]
+
+[[shot]]
+name = "terminal"
+caption = "Terminal — the same shell you know from Haiku."
+tags = ["Apps"]
 
 [[shot]]
 name = "vulkan"
-caption = "VulkanTeapot on RADV, next to About R5."
+caption = "VulkanTeapot — a Vulkan program next to About R5."
 tags = ["Look"]
+
+[[shot]]
+name = "vkquake2-first-start"
+caption = "vkQuake II — bring the demo or your own copy of the game."
+tags = ["Apps"]
+
+[[shot]]
+name = "about"
+caption = "About R5 — version, credits and licenses."
+tags = ["Settings"]
+
+[[shot]]
+name = "whatsnew"
+caption = "What's new — every build, newest first."
+tags = ["Settings"]
 
 [[shot]]
 name = "welcome"
 caption = "Welcome — pick your language, then try R5 or install it."
-tags = ["Look"]
-
-[[shot]]
-name = "welcome-classic"
-caption = "The same welcome in Classic (Haiku), for the purists."
 tags = ["Look"]
 
 [[shot]]
@@ -236,6 +255,16 @@ tags = ["Settings"]
 name = "display"
 caption = "Display — resolution, refresh rate and workspaces."
 tags = ["Settings"]
+
+[[shot]]
+name = "desktop-deskbar"
+caption = "Desktop and Deskbar — where the bar sits and how it behaves."
+tags = ["Look"]
+
+[[shot]]
+name = "wallpaper"
+caption = "Wallpaper — set the background of your desktop."
+tags = ["Look"]
 
 [[shot]]
 name = "notifications"
@@ -253,19 +282,29 @@ caption = "Power — battery, sleep and performance."
 tags = ["Settings"]
 
 [[shot]]
+name = "network"
+caption = "Network — wired connections and discovery."
+tags = ["Settings"]
+
+[[shot]]
+name = "wifi"
+caption = "Wi-Fi — join a network."
+tags = ["Settings"]
+
+[[shot]]
 name = "bluetooth"
 caption = "Bluetooth — pair devices nearby."
 tags = ["Devices"]
 
 [[shot]]
-name = "network"
-caption = "Network — Wi-Fi and wired connections."
-tags = ["Settings"]
+name = "controllers"
+caption = "Game controllers — test buttons, sticks and rumble."
+tags = ["Devices"]
 
 [[shot]]
-name = "desktop-deskbar"
-caption = "Desktop and Deskbar — where the bar sits and how it behaves."
-tags = ["Look"]
+name = "sound"
+caption = "MIDI Monitor — see what your keyboard sends."
+tags = ["Devices"]
 
 # The Deskbar in the first scene: the top-right corner of the Round Deskbar screenshots.
 [[shot]]
@@ -278,58 +317,25 @@ gallery = false
 # Screens for "Make it yours" (whole screen, not on the Screenshots page)
 [[shot]]
 name = "deskbar-standard"
-cut = false
 gallery = false
 [[shot]]
 name = "deskbar-round"
-cut = false
 gallery = false
 [[shot]]
 name = "deskbar-pill"
-cut = false
 gallery = false
 [[shot]]
 name = "deskbar-bar"
-cut = false
 gallery = false
 [[shot]]
 name = "windows-r5"
-cut = false
 gallery = false
 [[shot]]
 name = "windows-modern"
-cut = false
 gallery = false
 [[shot]]
 name = "windows-classic"
-cut = false
 gallery = false
-
-# Not made yet (see SCREENSHOTS-TO-MAKE.md). They appear as soon as the PNG is there.
-[[shot]]
-name = "look"
-caption = "Theme — the accent colours."
-tags = ["Look"]
-[[shot]]
-name = "effects"
-caption = "Window effects — Quiet, Balanced or Glassy."
-tags = ["Look"]
-[[shot]]
-name = "wifi"
-caption = "Wi-Fi — join a network."
-tags = ["Settings"]
-[[shot]]
-name = "print-play"
-caption = "Printers and AirPlay speakers on your network."
-tags = ["Devices"]
-[[shot]]
-name = "sound"
-caption = "MIDI Monitor — see what your keyboard sends."
-tags = ["Devices"]
-[[shot]]
-name = "apps"
-caption = "Your Haiku apps, right at home."
-tags = ["Look"]
 
 # ---------------------------------------------------------------- What's new
 
