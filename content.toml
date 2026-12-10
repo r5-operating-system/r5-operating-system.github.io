@@ -76,8 +76,20 @@ text = "Pick a Deskbar and a window style and watch the screen change, the same 
   caption = "Classic (Haiku), for the purists. Grey bar, square tab, the way you remember it."
   quiet = true
 
+[home.aomi]
+kicker = "03 · Native apps"
+title = "Aomi. A browser made for R5."
+text = "Aomi is a native app, made for R5. Its windows, menus and settings work the way the rest of R5 does, with the Servo web engine doing the browsing underneath. Downloads get a window of their own, and pages follow your dark mode. It's still experimental, so WebPositive stays around too."
+shot = "aomi"
+
+[home.writan]
+kicker = "04 · Native apps"
+title = "Writan. Just start writing."
+text = "Writan is R5's own word processor, also a native app made for R5. It opens and saves Word and OpenDocument files, writes equations, and saves the careful way, so a crash or a full disk can't leave you with half a document."
+shot = "writan"
+
 [home.features]
-kicker = "03 · What's in the box"
+kicker = "05 · What's in the box"
 title = "The short version."
 
   [[home.features.item]]
@@ -136,19 +148,19 @@ title = "The short version."
   shot = "terminal"
 
 [home.play]
-kicker = "04 · Play"
+kicker = "06 · Play"
 title = "Controllers? So welcome."
 text = "Plug in, or pair over Bluetooth. Test the buttons, feel the rumble. No, we're not kidding."
 shot = "controllers"
 
 [home.settings]
-kicker = "05 · Settings"
+kicker = "07 · Settings"
 title = "Change it. See it. Done."
 text = "Every setting in one tidy window. Changes apply right away, so there's no Save button to hunt for, and you can change your mind whenever you like."
 shot = "theme"
 
 [home.needyou]
-kicker = "06 · We need you"
+kicker = "08 · We need you"
 title = "Your card, in this log."
 text = "R5 talks to one graphics chip natively today. The Driver Kit will make the next one a lot easier: describe the chip, fill in the hardware part, pass the tests."
 soon = "Driver Kit · coming soon"
