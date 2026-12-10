@@ -42,9 +42,19 @@ python -m http.server 8000 -d _site
 
 `.github/workflows/pages.yml` does the same on GitHub and publishes `_site/`.
 
+## Code of conduct
+
+Everyone who takes part here follows the [code of conduct](CODE_OF_CONDUCT.md),
+the same one as in [r5os](https://github.com/r5-operating-system/r5os/blob/main/CODE_OF_CONDUCT.md).
+
 ## Licences
 
-- Site code (`build.py`, `tools/`, `assets/site.*`): MIT.
+- Site code (`build.py`, `tools/`, `assets/site.*`) and the texts in `content.toml`:
+  MIT, see [`LICENSE`](LICENSE).
 - R5 logo (`assets/img/r5-symbol*`): R5 artwork, GPL-3.0-or-later.
 - Manrope (`assets/fonts/`): SIL Open Font License 1.1, see `assets/fonts/OFL.txt`.
 - Screenshots show R5; they follow the licences of what they show.
+- `data/` and the R5Book are fetched from r5os and keep the licences they have there.
+- `CODE_OF_CONDUCT.md`: the Contributor Covenant 2.1, under
+  [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/); the attribution is
+  at the end of the file.
