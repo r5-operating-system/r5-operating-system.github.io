@@ -79,13 +79,13 @@ text = "Pick a Deskbar and a window style and watch the screen change, the same 
 [home.aomi]
 kicker = "03 · Native apps"
 title = "Aomi. A browser made for R5."
-text = "Aomi is a native app, made for R5. Its windows, menus and settings work the way the rest of R5 does, with the Servo web engine doing the browsing underneath. Downloads get a window of their own, and pages follow your dark mode. It's still experimental, so WebPositive stays around too."
+text = "Aomi is a native R5 app, so its windows, menus and settings behave like the rest of your desktop. Underneath, the Servo engine loads the pages. Downloads open in a window of their own, and sites with a dark mode switch along with you. It's still experimental, so WebPositive stays installed too."
 shot = "aomi"
 
 [home.writan]
 kicker = "04 · Native apps"
 title = "Writan. Just start writing."
-text = "Writan is R5's own word processor, also a native app made for R5. It opens and saves Word and OpenDocument files, writes equations, and saves the careful way, so a crash or a full disk can't leave you with half a document."
+text = "Writan is R5's own word processor, and a native app too. It opens and saves Word and OpenDocument files, and it does math: type a/b, press Space, and you have a fraction. It saves the careful way, so a crash or a full disk never leaves you with half a document."
 shot = "writan"
 
 [home.features]
