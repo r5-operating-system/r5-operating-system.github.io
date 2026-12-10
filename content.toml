@@ -424,6 +424,11 @@ kits = [
   "<b>Power Kit</b> — battery and profiles",
   "<b>Game Kit</b> — controllers, rumble, triggers",
   "<b>MIDI 2 Kit</b>",
+  "<b>Archive Kit</b> — zip and other archives, opened like a folder",
+  "<b>Document Kit</b> — pages, paragraphs and endless undo; Writan uses it",
+  "<b>Security Kit</b> — password hashing and tamper-proof encryption",
+  "<b>Spelling Kit</b> — one personal dictionary for every program",
+  "<b>Web content view</b> — the view Aomi shows web pages in",
   "<b>Settings modules</b> — add your own page",
   "<b>Accounts</b> — several people, one computer",
 ]
