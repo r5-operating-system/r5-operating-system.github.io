@@ -37,12 +37,12 @@ shot = "vulkan"
 [home.theming]
 kicker = "02 · Make it yours"
 title = "Your desktop, your rules."
-text = "Pick a Deskbar, pick a window style, and watch it change. Just like in Settings, Theme."
+text = "Pick a Deskbar and a window style and watch the screen change, the same way it does in Settings, under Theme."
 
   [[home.theming.deskbar]]
   label = "Standard"
   shot = "deskbar-standard"
-  caption = "The Deskbar, reimagined."
+  caption = "The Deskbar you get out of the box."
 
   [[home.theming.deskbar]]
   label = "Round"
@@ -80,18 +80,18 @@ kicker = "03 · What's in the box"
 title = "The short version."
 
   [[home.features.item]]
-  title = "A fresh new look."
-  text = "A fresh visual identity gives R5 a more modern feel. Softer corners, beautiful frosted glass and a dark mode that feels right at home. With three styles to choose from — Quiet, Balanced and Glassy — there's room to make it your own."
+  title = "A new look."
+  text = "Softer corners, frosted glass and a proper dark mode. There are three styles, Quiet, Balanced and Glassy: pick the one that matches how much glass you can take."
   shot = "theme"
 
   [[home.features.item]]
   title = "Graphics in motion."
-  text = "Your graphics card is doing more of the heavy lifting, bringing the desktop to life through GPU-accelerated rendering. Under the hood, Skia, Vulkan via RADV and OpenGL make it happen. Games can now draw with Vulkan too, On Selected Hardware."
+  text = "Your graphics card now does more of the drawing, so the processor doesn't have to. Under the hood that's Skia, Vulkan through RADV, and OpenGL. Games can draw with Vulkan too, On Selected Hardware."
   shot = "vulkan"
 
   [[home.features.item]]
   title = "Everything in one place."
-  text = "Your most important system settings now live together in one place. From display and appearance to Wi-Fi, Bluetooth, power and game controllers, everything is easier to find and manage."
+  text = "The settings you reach for most now live in one window: display, appearance, Wi-Fi, Bluetooth, power, game controllers and more. You won't have to go looking for them."
   shot = "hero"
 
   [[home.features.item]]
@@ -111,27 +111,27 @@ title = "The short version."
 
   [[home.features.item]]
   title = "Better connected."
-  text = "Faster, more secure wireless with Wi-Fi 6 and WPA3 on supported cards. IPv6, network discovery and Windows file sharing make it easier to connect to the devices and networks around you."
+  text = "Wi-Fi 6 and WPA3 on cards that support them, for faster and safer wireless. There's IPv6 too, plus network discovery and Windows file sharing for the other machines on your network."
   shot = "wifi"
 
   [[home.features.item]]
   title = "Ready for your devices."
-  text = "Print wirelessly and connect the controllers you already own. PlayStation, Xbox, Nintendo and 8BitDo are welcome, with rumble and DualSense adaptive trigger support included."
+  text = "Print without a cable. Bring the controllers you already own: PlayStation, Xbox, Nintendo and 8BitDo are all welcome, rumble included, and so are the DualSense adaptive triggers."
   shot = "controllers"
 
   [[home.features.item]]
   title = "Sound, upgraded."
-  text = "From more dependable USB audio to HDMI, surround sound and MIDI 2.0, R5 gives you more ways to listen, create and connect your audio gear."
+  text = "USB audio is more dependable, and there's HDMI audio, surround sound and MIDI 2.0. Good news if you listen to music, better news if you make it."
   shot = "sound"
 
   [[home.features.item]]
   title = "More power. Less waste."
-  text = "R5 makes better use of modern 64-bit processors, taking advantage of AVX2 and FMA where available and putting the right work on the right cores. More of your hardware, put to good use."
+  text = "R5 gets more out of modern 64-bit processors. It uses AVX2 and FMA when the chip has them, and it puts each job on the core that suits it."
   shot = "information"
 
   [[home.features.item]]
   title = "Same soul. Even better."
-  text = "Your favourite Haiku applications keep working with the same APIs. No migration, no compatibility headaches. Just the apps you love, on a better desktop."
+  text = "Your Haiku apps keep working, because the APIs they use are still there. You don't have to port or migrate anything. Same apps, nicer desktop."
   shot = "terminal"
 
 [home.play]
@@ -143,7 +143,7 @@ shot = "controllers"
 [home.settings]
 kicker = "05 · Settings"
 title = "Change it. See it. Done."
-text = "Every setting in one tidy window. No Save button, no treasure hunt. Change your mind whenever you like."
+text = "Every setting in one tidy window. Changes apply right away, so there's no Save button to hunt for, and you can change your mind whenever you like."
 shot = "theme"
 
 [home.needyou]
@@ -406,4 +406,4 @@ text = "Honest answer: there is no download today. R5 is tested build by build. 
 button = "★ Watch releases on GitHub"
 button2 = "See what's new"
 status_label = "Runs today"
-status = "Hardware acceleration runs on selected hardware. VirtualBox and QEMU are supported."
+status = "Hardware acceleration runs On Selected Hardware. VirtualBox and QEMU are supported."
