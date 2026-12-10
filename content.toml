@@ -15,6 +15,8 @@ description = "R5 is an independent desktop operating system built on Haiku. Fas
 github = "https://github.com/r5-operating-system/r5os"
 r5book = "/r5book/"
 translate = "https://hosted.weblate.org/projects/r5/"   # Weblate, for translators
+conduct = "https://github.com/r5-operating-system/r5os/blob/main/CODE_OF_CONDUCT.md"   # code of conduct, footer
+licenses = "https://github.com/r5-operating-system/r5-operating-system.github.io#licences"   # site licences, footer
 version = "2026.1-dev"   # filled in automatically from r5os when available
 
 # ---------------------------------------------------------------- Home
@@ -26,8 +28,6 @@ text = "An independent desktop built on Haiku. Fast, simple, yours, and finally 
 pill = "not released yet"
 pill_ready = "early version out now"   # once a release is published
 shot = "hero"              # the big window
-extra = "signin"           # small window in front (optional)
-deskbar = "hero-deskbar"   # the Deskbar at the top right (optional)
 
 [home.graphics]
 kicker = "01 · Graphics"
@@ -39,12 +39,12 @@ shot = "vulkan"
 [home.theming]
 kicker = "02 · Make it yours"
 title = "Your desktop, your rules."
-text = "Pick a Deskbar, pick a window style, and watch it change. Just like in Settings, Theme."
+text = "Pick a Deskbar and a window style and watch the screen change, the same way it does in Settings, under Theme."
 
   [[home.theming.deskbar]]
   label = "Standard"
   shot = "deskbar-standard"
-  caption = "The Deskbar, reimagined."
+  caption = "The Deskbar you get out of the box."
 
   [[home.theming.deskbar]]
   label = "Round"
@@ -77,29 +77,41 @@ text = "Pick a Deskbar, pick a window style, and watch it change. Just like in S
   caption = "Classic (Haiku), for the purists. Grey bar, square tab, the way you remember it."
   quiet = true
 
+[home.aomi]
+kicker = "03 · Native apps"
+title = "Aomi, built for the future."
+text = "Aomi is a native R5 app, so its windows, menus and settings behave like the rest of your desktop. Underneath, the Servo engine loads the pages. Downloads open in a window of their own, and sites with a dark mode switch along with you. It's still experimental, so WebPositive stays installed too."
+shot = "aomi"
+
+[home.writan]
+kicker = "04 · Native apps"
+title = "Get your Writan."
+text = "Writan is R5's own word processor, and a native app too. It opens and saves Word and OpenDocument files, and it does math: type a/b, press Space, and you have a fraction. It saves the careful way, so a crash or a full disk never leaves you with half a document."
+shot = "writan"
+
 [home.features]
-kicker = "03 · What's in the box"
+kicker = "05 · What's in the box"
 title = "The short version."
 
   [[home.features.item]]
-  title = "A fresh new look."
-  text = "A fresh visual identity gives R5 a more modern feel. Softer corners, beautiful frosted glass and a dark mode that feels right at home. With three styles to choose from — Quiet, Balanced and Glassy — there's room to make it your own."
-  shot = "look"
+  title = "A new look."
+  text = "Softer corners, frosted glass and a proper dark mode. There are three styles, Quiet, Balanced and Glassy: pick the one that matches how much glass you can take."
+  shot = "theme"
 
   [[home.features.item]]
   title = "Graphics in motion."
-  text = "Your graphics card is doing more of the heavy lifting, bringing the desktop to life through GPU-accelerated rendering. Under the hood, Skia, Vulkan via RADV and OpenGL make it happen. Games can now draw with Vulkan too, On Selected Hardware."
-  shot = "effects"
+  text = "Your graphics card now does more of the drawing, so the processor doesn't have to. Under the hood that's Skia, Vulkan through RADV, and OpenGL. Games can draw with Vulkan too, On Selected Hardware."
+  shot = "vulkan"
 
   [[home.features.item]]
   title = "Everything in one place."
-  text = "Your most important system settings now live together in one place. From display and appearance to Wi-Fi, Bluetooth, power and game controllers, everything is easier to find and manage."
+  text = "The settings you reach for most now live in one window: display, appearance, Wi-Fi, Bluetooth, power, game controllers and more. You won't have to go looking for them."
   shot = "hero"
 
   [[home.features.item]]
   title = "Make yourself at home."
   text = "Everyone gets their own account, files and space, with a proper sign-in screen and screen locking. Switch between people without closing a thing, lend your computer with a Guest account that cleans up after itself, and swap files in the Shared folder."
-  shot = "signin"
+  shot = "tracker"
 
   [[home.features.item]]
   title = "You're in charge."
@@ -113,43 +125,43 @@ title = "The short version."
 
   [[home.features.item]]
   title = "Better connected."
-  text = "Faster, more secure wireless with Wi-Fi 6 and WPA3 on supported cards. IPv6, network discovery and Windows file sharing make it easier to connect to the devices and networks around you."
+  text = "Wi-Fi 6 and WPA3 on cards that support them, for faster and safer wireless. There's IPv6 too, plus network discovery and Windows file sharing for the other machines on your network."
   shot = "wifi"
 
   [[home.features.item]]
   title = "Ready for your devices."
-  text = "Print wirelessly and connect the controllers you already own. PlayStation, Xbox, Nintendo and 8BitDo are welcome, with rumble and DualSense adaptive trigger support included."
+  text = "Print without a cable. Bring the controllers you already own: PlayStation, Xbox, Nintendo and 8BitDo are all welcome, rumble included, and so are the DualSense adaptive triggers."
   shot = "controllers"
 
   [[home.features.item]]
   title = "Sound, upgraded."
-  text = "From more dependable USB audio to HDMI, surround sound and MIDI 2.0, R5 gives you more ways to listen, create and connect your audio gear."
+  text = "USB audio is more dependable, and there's HDMI audio, surround sound and MIDI 2.0. Good news if you listen to music, better news if you make it."
   shot = "sound"
 
   [[home.features.item]]
   title = "More power. Less waste."
-  text = "R5 makes better use of modern 64-bit processors, taking advantage of AVX2 and FMA where available and putting the right work on the right cores. More of your hardware, put to good use."
+  text = "R5 gets more out of modern 64-bit processors. It uses AVX2 and FMA when the chip has them, and it puts each job on the core that suits it."
   shot = "information"
 
   [[home.features.item]]
   title = "Same soul. Even better."
-  text = "Your favourite Haiku applications keep working with the same APIs. No migration, no compatibility headaches. Just the apps you love, on a better desktop."
-  shot = "apps"
+  text = "Your Haiku apps keep working, because the APIs they use are still there. You don't have to port or migrate anything. Same apps, nicer desktop."
+  shot = "terminal"
 
 [home.play]
-kicker = "04 · Play"
+kicker = "06 · Play"
 title = "Controllers? So welcome."
 text = "Plug in, or pair over Bluetooth. Test the buttons, feel the rumble. No, we're not kidding."
 shot = "controllers"
 
 [home.settings]
-kicker = "05 · Settings"
+kicker = "07 · Settings"
 title = "Change it. See it. Done."
-text = "Every setting in one tidy window. No Save button, no treasure hunt. Change your mind whenever you like."
+text = "Every setting in one tidy window. Changes apply right away, so there's no Save button to hunt for, and you can change your mind whenever you like."
 shot = "theme"
 
 [home.needyou]
-kicker = "06 · We need you"
+kicker = "08 · We need you"
 title = "Your card, in this log."
 text = "R5 talks to one graphics chip natively today. The Driver Kit will make the next one a lot easier: describe the chip, fill in the hardware part, pass the tests."
 soon = "Driver Kit · coming soon"
@@ -185,8 +197,8 @@ downloads_one = "Downloaded once so far."
 [screenshots]
 kicker = "Screenshots"
 title = "Have a look around."
-text = "Real screenshots from R5. Click one to see it big."
-filters = ["Settings", "Look", "Devices"]
+text = "Real screenshots from R5, light and dark, pixel for pixel. Click one to see it big."
+filters = ["Settings", "Look", "Install", "Apps", "Devices"]
 
 # One block per screenshot.
 #   name     = the file name in screenshots/ without .png.
@@ -194,8 +206,44 @@ filters = ["Settings", "Look", "Devices"]
 #   caption  = the line under the picture ("Title — text").
 #   tags     = which filter buttons show it.
 #   gallery  = false hides it from the Screenshots page (still usable on Home).
-#   cut      = false keeps the whole screen instead of cutting out the windows.
+#   cut      = true cuts out the windows; without it the whole desktop shows
+#              (owner, 9 Dec 2026), pixel for pixel.
 #   area     = [left, top, right, bottom] as fractions, to use only part of the screen.
+
+[[shot]]
+name = "welcome"
+caption = "Welcome — pick your language, then try R5 or install it."
+tags = ["Look", "Install"]
+
+[[shot]]
+name = "installer-disk"
+caption = "Installer — choose the disk for R5."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-account"
+caption = "Installer — make your own account before anything is copied."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-progress"
+caption = "Installer — copying R5 to the disk."
+tags = ["Install"]
+
+[[shot]]
+name = "installer-done"
+caption = "Installer — R5 is installed, and the computer restarts by itself."
+tags = ["Install"]
+
+[[shot]]
+name = "recovery"
+caption = "Recovery — start from the recovery partition and sign in as an administrator to repair R5."
+tags = ["Install"]
+
+[[shot]]
+name = "signin"
+caption = "Sign in — choose your account and type your password."
+tags = ["Look"]
 
 [[shot]]
 name = "hero"
@@ -203,40 +251,64 @@ caption = "Settings — every setting in one window."
 tags = ["Settings"]
 
 [[shot]]
-name = "signin"
-caption = "Sign in — your own account and home folder."
-tags = ["Look"]
-area = [0.31, 0.22, 0.70, 0.74]   # only the middle: the sign-in screen has a lighter band at the top
-
-[[shot]]
 name = "theme"
-caption = "Theme — pick a look, an accent, and how much glass."
+caption = "Theme — pick a look, light or dark, and an accent colour."
 tags = ["Look"]
 
 [[shot]]
-name = "controllers"
-caption = "Game controllers — test buttons, sticks and rumble."
-tags = ["Devices"]
+name = "glassy"
+caption = "Glassy — the strongest glass effect, for windows and the Deskbar."
+tags = ["Look"]
 
 [[shot]]
-name = "about"
-caption = "About R5 — next to Settings."
-tags = ["Look"]
+name = "tracker"
+caption = "Tracker — your own home folder, private to you."
+tags = ["Apps"]
+
+[[shot]]
+name = "tracker-archive"
+caption = "Archives — open a .tar or .zip like a folder and look inside."
+tags = ["Apps"]
+
+[[shot]]
+name = "writan"
+caption = "Writan — the new word processor."
+tags = ["Apps"]
+
+[[shot]]
+name = "writan-review"
+caption = "Writan — changes and comments while you review."
+tags = ["Apps"]
+
+[[shot]]
+name = "aomi"
+caption = "Aomi — the web browser, here on the R5 website."
+tags = ["Apps"]
+
+[[shot]]
+name = "terminal"
+caption = "Terminal — the same shell you know from Haiku."
+tags = ["Apps"]
 
 [[shot]]
 name = "vulkan"
-caption = "VulkanTeapot on RADV, next to About R5."
+caption = "VulkanTeapot — a Vulkan program next to About R5."
 tags = ["Look"]
 
 [[shot]]
-name = "welcome"
-caption = "Welcome — pick your language, then try R5 or install it."
-tags = ["Look"]
+name = "vkquake2-first-start"
+caption = "vkQuake II — bring the demo or your own copy of the game. Quake II © 1997–2001 id Software, Inc. Quake is a trademark of id Software / ZeniMax Media. R5 is not affiliated with them."
+tags = ["Apps"]
 
 [[shot]]
-name = "welcome-classic"
-caption = "The same welcome in Classic (Haiku), for the purists."
-tags = ["Look"]
+name = "about"
+caption = "About R5 — version, credits and licenses."
+tags = ["Settings"]
+
+[[shot]]
+name = "whatsnew"
+caption = "What's new — every build, newest first."
+tags = ["Settings"]
 
 [[shot]]
 name = "accounts"
@@ -247,6 +319,16 @@ tags = ["Settings"]
 name = "display"
 caption = "Display — resolution, refresh rate and workspaces."
 tags = ["Settings"]
+
+[[shot]]
+name = "desktop-deskbar"
+caption = "Desktop and Deskbar — where the bar sits and how it behaves."
+tags = ["Look"]
+
+[[shot]]
+name = "wallpaper"
+caption = "Wallpaper — set the background of your desktop."
+tags = ["Look"]
 
 [[shot]]
 name = "notifications"
@@ -264,83 +346,57 @@ caption = "Power — battery, sleep and performance."
 tags = ["Settings"]
 
 [[shot]]
+name = "network"
+caption = "Network — wired connections and discovery."
+tags = ["Settings"]
+
+[[shot]]
+name = "wifi"
+caption = "Wi-Fi — join a network."
+tags = ["Settings"]
+
+[[shot]]
 name = "bluetooth"
 caption = "Bluetooth — pair devices nearby."
 tags = ["Devices"]
 
 [[shot]]
-name = "network"
-caption = "Network — Wi-Fi and wired connections."
-tags = ["Settings"]
-
-[[shot]]
-name = "desktop-deskbar"
-caption = "Desktop and Deskbar — where the bar sits and how it behaves."
-tags = ["Look"]
-
-# The Deskbar in the first scene: the top-right corner of the Round Deskbar screenshots.
-[[shot]]
-name = "hero-deskbar"
-source = "deskbar-round"
-area = [0.845, 0, 1, 0.215]
-keep_small = true
-gallery = false
-
-# Screens for "Make it yours" (whole screen, not on the Screenshots page)
-[[shot]]
-name = "deskbar-standard"
-cut = false
-gallery = false
-[[shot]]
-name = "deskbar-round"
-cut = false
-gallery = false
-[[shot]]
-name = "deskbar-pill"
-cut = false
-gallery = false
-[[shot]]
-name = "deskbar-bar"
-cut = false
-gallery = false
-[[shot]]
-name = "windows-r5"
-cut = false
-gallery = false
-[[shot]]
-name = "windows-modern"
-cut = false
-gallery = false
-[[shot]]
-name = "windows-classic"
-cut = false
-gallery = false
-
-# Not made yet (see SCREENSHOTS-TO-MAKE.md). They appear as soon as the PNG is there.
-[[shot]]
-name = "look"
-caption = "Theme — the accent colours."
-tags = ["Look"]
-[[shot]]
-name = "effects"
-caption = "Window effects — Quiet, Balanced or Glassy."
-tags = ["Look"]
-[[shot]]
-name = "wifi"
-caption = "Wi-Fi — join a network."
-tags = ["Settings"]
-[[shot]]
-name = "print-play"
-caption = "Printers and AirPlay speakers on your network."
+name = "controllers"
+caption = "Game controllers — test buttons, sticks and rumble."
 tags = ["Devices"]
+
 [[shot]]
 name = "sound"
 caption = "MIDI Monitor — see what your keyboard sends."
 tags = ["Devices"]
+
 [[shot]]
-name = "apps"
-caption = "Your Haiku apps, right at home."
-tags = ["Look"]
+name = "devicemanager"
+caption = "Device Manager — every device in your computer, and its driver."
+tags = ["Devices"]
+
+# Screens for "Make it yours" (whole screen, not on the Screenshots page)
+[[shot]]
+name = "deskbar-standard"
+gallery = false
+[[shot]]
+name = "deskbar-round"
+gallery = false
+[[shot]]
+name = "deskbar-pill"
+gallery = false
+[[shot]]
+name = "deskbar-bar"
+gallery = false
+[[shot]]
+name = "windows-r5"
+gallery = false
+[[shot]]
+name = "windows-modern"
+gallery = false
+[[shot]]
+name = "windows-classic"
+gallery = false
 
 # ---------------------------------------------------------------- What's new
 
@@ -411,7 +467,7 @@ text = "Honest answer: there is no download today. R5 is tested build by build. 
 button = "★ Watch releases on GitHub"
 button2 = "See what's new"
 status_label = "Runs today"
-status = "Hardware acceleration runs on selected hardware. VirtualBox and QEMU are supported."
+status = "Hardware acceleration runs On Selected Hardware. VirtualBox and QEMU are supported."
 
 # The Download page once a release is published (data/release.json from tools/fetch.py).
 # The title is the release's own name, e.g. "R5 2026.1 Alpha 1 (Build 10100)".

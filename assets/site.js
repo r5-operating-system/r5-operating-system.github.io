@@ -46,12 +46,45 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 });
 const box = document.querySelector('.box');
 if (box) {
-	document.querySelectorAll('.gallery figure').forEach(f => f.onclick = () => {
+	const figs = [...document.querySelectorAll('.gallery figure')];
+	let at = -1;
+	const shown = () => figs.filter(f => f.style.display !== 'none');
+	const open = f => {
 		const light = document.documentElement.classList.contains('light');
 		const img = f.querySelector(light ? '.l' : '.d') || f.querySelector('img');
-		box.querySelector('img').src = img.src; box.classList.add('on');
+		box.querySelector('img').src = img.src;
+		box.querySelector('img').alt = img.alt;
+		const cap = f.querySelector('figcaption');
+		box.querySelector('figcaption').innerHTML = cap ? cap.innerHTML : '';
+		at = figs.indexOf(f);
+		box.classList.add('on');
+	};
+	const step = d => {
+		const list = shown(), i = list.indexOf(figs[at]);
+		if (list.length) open(list[(i + d + list.length) % list.length]);
+	};
+	const close = () => { box.classList.remove('on'); at = -1; };
+	figs.forEach(f => f.onclick = () => open(f));
+	box.querySelector('.prev').onclick = e => { e.stopPropagation(); step(-1); };
+	box.querySelector('.next').onclick = e => { e.stopPropagation(); step(1); };
+	box.querySelector('.close').onclick = e => { e.stopPropagation(); close(); };
+	box.querySelector('figure').onclick = e => e.stopPropagation();
+	box.onclick = close;
+	document.addEventListener('keydown', e => {
+		if (!box.classList.contains('on')) return;
+		if (e.key === 'ArrowLeft') step(-1);
+		else if (e.key === 'ArrowRight') step(1);
+		else if (e.key === 'Escape') close();
+		else return;
+		e.preventDefault();
 	});
-	box.onclick = () => box.classList.remove('on');
+	let x0 = null;
+	box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+	box.addEventListener('touchend', e => {
+		if (x0 === null) return;
+		const dx = e.changedTouches[0].clientX - x0; x0 = null;
+		if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+	});
 }
 
 // We need you: the boot log types itself once it scrolls into view
