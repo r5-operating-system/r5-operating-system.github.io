@@ -129,9 +129,9 @@ details.older summary{cursor:pointer;padding:24px 0;color:var(--mute);font-weigh
 .pr p{font-size:14px;margin:4px 0 0;max-width:80ch}
 .pr .no{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;margin-top:40px}
-.card{border-top:3px solid var(--tab);padding-top:16px}
+.card{border-top:3px solid var(--tab);padding-top:16px;display:flex;flex-direction:column}
 .card h3{margin:0 0 8px;font-size:22px}.card p{font-size:16px}
-.card a{font-weight:700;text-decoration:none;color:var(--blue)}
+.card a{font-weight:700;text-decoration:none;color:var(--blue);margin-top:auto;align-self:flex-start}
 .kits{columns:2;font-size:16px;line-height:2;color:var(--mute);padding:0;list-style:none}
 .kits b{color:var(--fg)}
 .status{margin-top:40px;border-top:1px solid var(--line)}
