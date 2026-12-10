@@ -155,3 +155,9 @@ details.older summary{cursor:pointer;padding:24px 0;color:var(--mute);font-weigh
 }
 @media (min-width:821px){nav .links{display:flex;gap:22px}}
 @media (max-width:820px){.stage .small{margin:0 0 -8% 0}.stage .db{margin:-9% 0 0 0}}
+/* Download: the R5 pebble wobbles once, like a drop of water, when you point at the buttons */
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+.get .pebble{width:64px;height:64px;flex:none}
+.get:has(.btn:hover,.btn:focus-visible) .pebble{animation:wobble .7s ease-out}
+@keyframes wobble{0%{transform:scale(1)}25%{transform:scale(1.12,.88)}50%{transform:scale(.94,1.06)}75%{transform:scale(1.03,.97)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.get .pebble{animation:none}}
