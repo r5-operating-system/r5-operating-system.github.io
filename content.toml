@@ -424,13 +424,18 @@ kits = [
   "<b>Power Kit</b> — battery and profiles",
   "<b>Game Kit</b> — controllers, rumble, triggers",
   "<b>MIDI 2 Kit</b>",
+  "<b>Archive Kit</b> — zip and other archives, opened like a folder",
+  "<b>Document Kit</b> — pages, paragraphs and endless undo; Writan uses it",
+  "<b>Security Kit</b> — password hashing and tamper-proof encryption",
+  "<b>Spelling Kit</b> — one personal dictionary for every program",
+  "<b>Web content view</b> — the view Aomi shows web pages in",
   "<b>Settings modules</b> — add your own page",
   "<b>Accounts</b> — several people, one computer",
 ]
 
   [[developers.card]]
   title = "R5Book"
-  text = "The developer guide, laid out like a classic API book: every R5 kit, with examples and the design guidelines."
+  text = "The developer guide, like any good API manual: all of R5, with sample code and design guidelines."
   link = "Open the R5Book →"
   url = "r5book"
 
@@ -441,10 +446,10 @@ kits = [
   url = "github"
 
   [[developers.card]]
-  title = "Help out"
-  text = "Pick an issue, port an app, or test on your own hardware and tell us what broke."
-  link = "Open issues →"
-  url = "https://github.com/r5-operating-system/r5os/issues"
+  title = "Found a bug?"
+  text = "Something broken or odd? Tell us on GitHub, no coding needed. Say what you did, what happened, and which build you run (you'll find it in About R5)."
+  link = "Report a problem →"
+  url = "https://github.com/r5-operating-system/r5os/issues/new"
 
 
 # ---------------------------------------------------------------- Download
