@@ -26,7 +26,7 @@ version = "2026.1-dev"   # filled in automatically from r5os when available
 [home.hero]
 kicker = "R5 Operating System"
 title = "Same soul.<br>Fresh pixels."
-text = "An independent desktop built on Haiku. Fast, simple, yours, and finally a little bit flashy."
+text = "An independent desktop OS built on Haiku. Fast, simple, yours, and a little bit flashy."
 pill = "not released yet"
 shot = "hero"              # the big window
 
