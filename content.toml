@@ -15,6 +15,7 @@ description = "R5 is an independent desktop operating system built on Haiku. Fas
 github = "https://github.com/r5-operating-system/r5os"
 report = "https://github.com/r5-operating-system/r5os/issues/new"   # "Report a bug", footer
 report_label = "Report a bug"
+show_downloads = false   # true shows the download count on the site; the count itself: see README
 r5book = "/r5book/"
 translate = "https://hosted.weblate.org/projects/r5/"   # Weblate, for translators
 conduct = "https://github.com/r5-operating-system/r5os/blob/main/CODE_OF_CONDUCT.md"   # code of conduct, footer
