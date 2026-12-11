@@ -180,8 +180,8 @@ log = [
 
 [home.end]
 kicker = "The end · for now"
-title = "Not out yet."
-text = "No download today. Follow along and be first in line."
+title = "Back soon."
+text = "Alpha 1 is pulled for a fix on some Intel laptops. Follow along and be first in line for the new build."
 button = "★ Follow on GitHub"
 button2 = "Read what's new"
 
@@ -470,8 +470,8 @@ kits = [
 
 [download]
 kicker = "Download"
-title = "Not yet."
-text = "Honest answer: there is no download today. R5 is tested build by build. When it is ready for you, this page gets a big yellow button."
+title = "Back soon."
+text = "We pulled Alpha 1 for a little while. It could stop right at the start on some Intel laptops, and we want that fixed first. A new build follows soon, and then this page gets its button back."
 button = "★ Watch releases on GitHub"
 button2 = "See what's new"
 risk_title = "Use at your own risk"
