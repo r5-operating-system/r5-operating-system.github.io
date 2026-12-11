@@ -345,7 +345,7 @@ def build_developers() -> None:
 def downloads_text(texts: dict) -> str:
 	"""'Downloaded 1,234 times so far', from release.json; empty without a count."""
 	n = RELEASE.get("downloads")
-	if not isinstance(n, int):
+	if not C["site"].get("show_downloads") or not isinstance(n, int):
 		return ""
 	return texts["downloads_one"] if n == 1 else texts["downloads"].format(n=f"{n:,}")
 
