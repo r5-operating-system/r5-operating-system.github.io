@@ -17,6 +17,8 @@ report = "https://github.com/r5-operating-system/r5os/issues/new"   # "Report a 
 report_label = "Report a bug"
 show_downloads = false   # true shows the download count on the site; the count itself: see README
 r5book = "/r5book/"
+mastodon = "https://mastodon.social/@r5operatingsystem"   # footer; rel="me" gives the Mastodon profile its verified link
+x = "https://x.com/R5OperatingSyst"   # footer
 translate = "https://hosted.weblate.org/projects/r5/"   # Weblate, for translators
 conduct = "https://github.com/r5-operating-system/r5os/blob/main/CODE_OF_CONDUCT.md"   # code of conduct, footer
 licenses = "https://github.com/r5-operating-system/r5-operating-system.github.io#licences"   # site licences, footer
