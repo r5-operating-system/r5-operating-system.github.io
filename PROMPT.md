@@ -5,7 +5,7 @@ en plak dit erin. Vul alleen de laatste regel in.
 
 ---
 
-Je werkt aan de website van R5 Operating System, https://r5-operating-system.github.io/.
+Je werkt aan de website van R5 Operating System, https://www.r5os.org/.
 Lees eerst `AGENTS.md` in deze map en houd je daaraan. Doe `git pull` voordat je iets verandert.
 
 Werkwijze:
