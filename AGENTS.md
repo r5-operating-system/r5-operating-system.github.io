@@ -1,6 +1,6 @@
 # R5 website — rules for AI sessions
 
-This repository is the website of the **R5 Operating System**: <https://r5-operating-system.github.io/>.
+This repository is the website of the **R5 Operating System**: <https://www.r5os.org/>. GitHub Pages builds and serves it, and R5's own server shows it under that name. Do not set a custom domain in the GitHub Pages settings: GitHub then redirects r5-operating-system.github.io, and R5's update service refuses a redirect.
 The operating system itself is `r5-operating-system/r5os` (local: `C:\Users\nickr\Projects\R5OS`). Do not change r5os from a website task.
 
 ## The owner
