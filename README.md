@@ -1,7 +1,7 @@
 # R5 Operating System website
 
 The website of the R5 Operating System, published at
-<https://r5-operating-system.github.io/> by GitHub Pages.
+<https://www.r5os.org/> by GitHub Pages.
 The operating system itself lives in [r5-operating-system/r5os](https://github.com/r5-operating-system/r5os).
 
 ## Zo pas je de site aan

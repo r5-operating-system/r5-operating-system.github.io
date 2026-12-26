@@ -130,7 +130,7 @@ def page(path: str, title: str, body: str, active: str = "") -> None:
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(site['description'])}">
 <meta property="og:title" content="{esc(full_title)}"><meta property="og:description" content="{esc(site['description'])}">
-<meta property="og:image" content="https://r5-operating-system.github.io{og}">
+<meta property="og:image" content="https://www.r5os.org{og}">
 <link rel="icon" href="/assets/img/r5-symbol-32.png" sizes="32x32"><link rel="icon" href="/assets/img/r5-symbol-64.png" sizes="64x64">
 <link rel="preload" href="/assets/fonts/manrope-bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VERSION_STAMP}">
