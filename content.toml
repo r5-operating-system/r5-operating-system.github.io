@@ -529,24 +529,24 @@ caption = "Administrator — R5 asks before an app changes your computer."
 tags = ["Look"]
 [[shot]]
 name = "game-doubles"
-source = "games-light"  # "games" once Memory and Sudoku have a dark picture too
+source = "games"
 area = [0.515, 0.13, 0.83, 0.83]
 cut = true
 gallery = false
 [[shot]]
 name = "game-patience"
-source = "games-light"  # "games" once Memory and Sudoku have a dark picture too
+source = "games"
 area = [0.015, 0.13, 0.505, 0.83]
 cut = true
 gallery = false
 [[shot]]
 name = "game-memory"
-area = [0.28, 0.03, 0.72, 0.94]
+area = [0.285, 0.165, 0.58, 0.805]
 cut = true
 gallery = false
 [[shot]]
 name = "game-sudoku"
-area = [0.28, 0.03, 0.72, 0.94]
+area = [0.36, 0.15, 0.64, 0.82]
 cut = true
 gallery = false
 [[shot]]
