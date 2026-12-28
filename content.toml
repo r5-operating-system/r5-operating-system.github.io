@@ -438,6 +438,16 @@ caption = "Sound — choose your speakers and microphone. Comes with the next al
 tags = ["Settings"]
 
 [[shot]]
+name = "media"
+caption = "Media — the Mixer has a channel strip for every app that plays sound. Comes with the next alpha."
+tags = ["Apps"]
+
+[[shot]]
+name = "media-routing"
+caption = "Media — on the Routing page you connect devices and apps with cables. Comes with the next alpha."
+tags = ["Apps"]
+
+[[shot]]
 name = "keyboard"
 caption = "Keyboard — see your layout and change what a key types."
 tags = ["Settings"]
