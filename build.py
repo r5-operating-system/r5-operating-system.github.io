@@ -231,8 +231,8 @@ def soon(s: dict) -> str:
 			cards += f'<figure><div class="pic">{shot(name, "app", title)}</div><figcaption><b>{esc(title)}</b>{mark}<span>{text}</span></figcaption></figure>'
 		else:
 			warnings.append(f"Sneak preview: screenshot '{name}' is missing")
-	return (f'<section class="sneak" id="sneak"><div class="num">{s["kicker"]}</div><h2>{s["title"]}</h2><p>{s["text"]}</p>'
-			f'<span class="soon">{s["badge"]}</span><div class="apps">{cards}</div></section>')
+	return (f'<section class="sneak" id="sneak"><div class="top"><div><div class="num">{s["kicker"]}</div><h2>{s["title"]}</h2><p>{s["text"]}</p>'
+			f'<span class="soon">{s["badge"]}</span></div><div class="store">{shot(s["shot"], "full", "Appsolutely")}</div></div><div class="apps">{cards}</div></section>')
 
 
 def build_home() -> None:
