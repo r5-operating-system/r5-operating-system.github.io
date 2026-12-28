@@ -185,8 +185,8 @@ title = "Change it. See it. Done."
 text = "Every setting in one tidy window. Changes apply right away, so there's no Save button to hunt for, and you can change your mind whenever you like."
 # Screenshots of Settings that follow each other, like a short film. The window
 # has to be on the same place in every one of them.
-reel = ["settings-home", "display", "wallpaper", "notifications", "power", "accounts", "controllers", "desktop-deskbar"]
-reel_area = [0.15, 0.08, 0.77, 0.76]   # left, top, right, bottom: the part with the window
+reel = ["settings-home", "display", "wallpaper", "notifications", "power", "sound-settings", "keyboard", "mouse", "controllers", "desktop-deskbar"]
+reel_area = [0.14, 0.085, 0.77, 0.77]   # left, top, right, bottom: the part with the window
 
 [home.needyou]
 kicker = "08 · We need you"
@@ -398,6 +398,11 @@ caption = "Users and Accounts — everyone gets their own account and home folde
 tags = ["Settings"]
 
 [[shot]]
+name = "scale"
+caption = "Scale — everything on the screen at 150 %. Comes with the next alpha."
+tags = ["Settings"]
+
+[[shot]]
 name = "display"
 caption = "Display — resolution, refresh rate and workspaces."
 tags = ["Settings"]
@@ -419,7 +424,6 @@ tags = ["Settings"]
 
 [[shot]]
 name = "information"
-gallery = false  # until the new picture is there: this one names a processor
 caption = "Information — processor, memory, graphics and storage at a glance."
 tags = ["Settings"]
 
@@ -429,8 +433,27 @@ caption = "Power — battery, sleep and performance."
 tags = ["Settings"]
 
 [[shot]]
+name = "sound-settings"
+caption = "Sound — choose your speakers and microphone. Comes with the next alpha."
+tags = ["Settings"]
+
+[[shot]]
+name = "keyboard"
+caption = "Keyboard — see your layout and change what a key types."
+tags = ["Settings"]
+
+[[shot]]
+name = "mouse"
+caption = "Mouse — buttons, pointer speed and scrolling."
+tags = ["Settings"]
+
+[[shot]]
+name = "shortcuts"
+caption = "Keyboard shortcuts — choose which keys start an app or change the volume."
+tags = ["Settings"]
+
+[[shot]]
 name = "network"
-gallery = false  # until the new picture is there: this one shows Settings Home
 caption = "Network — wired connections and discovery."
 tags = ["Settings"]
 
@@ -487,7 +510,7 @@ gallery = false
 [[shot]]
 name = "signin-close"
 source = "signin"
-area = [0.3, 0.2, 0.7, 0.78]
+area = [0.3, 0.19, 0.7, 0.79]
 gallery = false
 [[shot]]
 name = "uac-close"
@@ -496,18 +519,24 @@ area = [0.16, 0.09, 0.76, 0.745]
 gallery = false
 
 [[shot]]
+name = "games"
+caption = "Games — Patience and Doubles. They come with the next alpha."
+tags = ["Apps"]
+
+[[shot]]
 name = "uac"
 caption = "Administrator — R5 asks before an app changes your computer."
 tags = ["Look"]
 [[shot]]
 name = "game-doubles"
-area = [0.28, 0.03, 0.72, 0.94]
+source = "games-light"  # "games" once Memory and Sudoku have a dark picture too
+area = [0.515, 0.13, 0.83, 0.83]
 cut = true
 gallery = false
 [[shot]]
 name = "game-patience"
-area = [0.0, 0.0395, 0.8445, 1.0]
-clear = [0.79, 0.0, 0.86, 0.0775]
+source = "games-light"  # "games" once Memory and Sudoku have a dark picture too
+area = [0.015, 0.13, 0.505, 0.83]
 cut = true
 gallery = false
 [[shot]]
@@ -575,8 +604,8 @@ changes_since = ""
 10067 = "power"
 10066 = "about"
 10065 = "controllers"
-# Until the new picture is there: 10062 = "network"
-# Until the new picture is there: 10052 = "information"
+10062 = "network"
+10052 = "information"
 
 # ---------------------------------------------------------------- Developers
 
