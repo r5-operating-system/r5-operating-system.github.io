@@ -156,15 +156,15 @@ title = "Get your Writan."
 text = "Writan is R5's own word processor, and a native app too. It opens and saves Word and OpenDocument files, and it does math: type a/b, press Space, and you have a fraction. It saves the careful way, so a crash or a full disk never leaves you with half a document."
 shot = "writan"
 
-# What is coming: the store and the apps in it. TowerUp waits here until the
-# lead says version 1.7 is in the store:
-#   ["app-towerup", "TowerUp", "Build a tower in the city and watch people move in."]
+# What is coming: the store and the apps in it. The first app gets the big place.
 [home.soon]
 kicker = "06 · Sneak preview"
 title = "An app store for R5"
 text = "It's called Appsolutely. You choose an app, and it is installed together with the packages it needs. It has games we made for R5, Godot for making games yourself, and older apps that we updated and gave the look of R5."
 badge = "In the next alpha"
+shot = "appsolutely-close"
 apps = [
+  ["app-towerup", "TowerUp", "Build a tower, and watch people move in, go to work and eat."],
   ["app-godot", "Godot", "Make your own 2D and 3D games."],
   ["app-rockfall", "Rockfall", "Steer your ship and shoot the rocks around it."],
   ["app-snake", "Snake", "Eat the eggs and don't bite yourself."],
@@ -529,6 +529,17 @@ area = [0.16, 0.09, 0.76, 0.745]
 gallery = false
 
 [[shot]]
+name = "appsolutely-close"
+source = "appsolutely"
+area = [0.18, 0.1, 0.82, 0.89]
+gallery = false
+
+[[shot]]
+name = "appsolutely"
+caption = "Appsolutely — the app store for R5. Comes with the next alpha."
+tags = ["Apps"]
+
+[[shot]]
 name = "games"
 caption = "Games — Patience and Doubles. They come with the next alpha."
 tags = ["Apps"]
@@ -561,6 +572,9 @@ cut = true
 gallery = false
 [[shot]]
 name = "app-godot"
+gallery = false
+[[shot]]
+name = "app-towerup"
 gallery = false
 [[shot]]
 name = "app-snake"
