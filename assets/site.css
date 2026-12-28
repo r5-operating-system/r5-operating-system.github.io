@@ -105,10 +105,14 @@ html.light .pair .l{opacity:1}html.light .pair .d{opacity:0}
 @media (max-width:1250px) and (min-width:821px){.bento{grid-template-rows:none}.tile.safe{grid-column:1/-1;grid-row:auto}.tile.gfx,.tile.users{grid-column:1/-1}.tile.users{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:auto 1fr;gap:0 30px}.tile.users .full-pair{grid-column:2;grid-row:1/3;margin:0;min-height:300px}}
 
 /* sneak preview */
-.sneak>p{max-width:56ch}
+.sneak p{max-width:56ch}
+.sneak .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:50px;align-items:center}
+.store .full{display:block;width:100%;height:auto;border-radius:16px}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px;margin-top:40px}
 .apps figure{margin:0;min-width:0}
 .apps .pic{height:210px;border-radius:16px;overflow:hidden;background:linear-gradient(#c3d7f8,#7b9fe0);display:grid;place-items:center;padding:14px}
+.apps figure:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.apps figure:first-child .pic{flex:1;height:auto;min-height:0}.apps figure:first-child .app{max-height:470px}
 .apps .app{display:block;max-width:100%;max-height:182px;width:auto;border-radius:6px}
 .apps figcaption{margin-top:12px;font-size:15px;color:var(--mute);line-height:1.4}
 .apps figcaption b{color:var(--fg);font-size:18px}.apps figcaption span{display:block}
@@ -216,7 +220,7 @@ details.older summary{cursor:pointer;padding:24px 0;color:var(--mute);font-weigh
  .tile.games{padding:22px}.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.four .full{aspect-ratio:.78;object-fit:contain;object-position:bottom left}
  .tile.users .full-pair{min-height:260px;flex:none}.tile.peek{grid-template-columns:1fr;gap:16px;padding:22px}
  .facts{grid-template-columns:1fr;gap:12px}.wall{grid-template-columns:repeat(6,1fr)}
- .apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.apps .pic{height:140px;padding:8px}.apps .app{max-height:124px}
+ .sneak .top{grid-template-columns:minmax(0,1fr);gap:28px}.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.apps figure:first-child .app{max-height:none}.apps .pic{height:140px;padding:8px}.apps .app{max-height:124px}
  .features{grid-template-columns:1fr;gap:10px}.list>div{grid-template-columns:1fr;gap:4px}
 }
 @media (min-width:821px){nav .links{display:flex;gap:22px}}
