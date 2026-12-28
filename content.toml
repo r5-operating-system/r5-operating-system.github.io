@@ -398,6 +398,11 @@ caption = "Users and Accounts — everyone gets their own account and home folde
 tags = ["Settings"]
 
 [[shot]]
+name = "scale"
+caption = "Scale — everything on the screen at 150 %. Comes with the next alpha."
+tags = ["Settings"]
+
+[[shot]]
 name = "display"
 caption = "Display — resolution, refresh rate and workspaces."
 tags = ["Settings"]
@@ -496,18 +501,24 @@ area = [0.16, 0.09, 0.76, 0.745]
 gallery = false
 
 [[shot]]
+name = "games"
+caption = "Games — Patience and Doubles. They come with the next alpha."
+tags = ["Apps"]
+
+[[shot]]
 name = "uac"
 caption = "Administrator — R5 asks before an app changes your computer."
 tags = ["Look"]
 [[shot]]
 name = "game-doubles"
-area = [0.28, 0.03, 0.72, 0.94]
+source = "games"
+area = [0.515, 0.13, 0.83, 0.83]
 cut = true
 gallery = false
 [[shot]]
 name = "game-patience"
-area = [0.0, 0.0395, 0.8445, 1.0]
-clear = [0.79, 0.0, 0.86, 0.0775]
+source = "games"
+area = [0.015, 0.13, 0.505, 0.83]
 cut = true
 gallery = false
 [[shot]]
