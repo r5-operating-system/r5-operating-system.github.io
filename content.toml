@@ -575,8 +575,8 @@ changes_since = ""
 10067 = "power"
 10066 = "about"
 10065 = "controllers"
-10062 = "network"
-10052 = "information"
+# Until the new picture is there: 10062 = "network"
+# Until the new picture is there: 10052 = "information"
 
 # ---------------------------------------------------------------- Developers
 
