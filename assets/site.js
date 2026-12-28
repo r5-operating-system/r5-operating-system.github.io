@@ -97,3 +97,18 @@ if (term) {
 		lines.forEach((l, i) => setTimeout(() => l.classList.add('on'), 300 + i * 650));
 	}, {threshold: .4}).observe(term);
 }
+
+// Settings: one page after another while the scene is on screen; pointing at it holds the picture
+const reel = document.querySelector('.reel');
+if (reel && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+	const frames = [...reel.children];
+	let at = 0, seen = false;
+	new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }, {threshold: .3}).observe(reel);
+	setInterval(() => {
+		if (!seen || document.hidden || reel.matches(':hover')) return;
+		const next = (at + 1) % frames.length;
+		if (![...frames[next].children].every(i => i.complete)) return;
+		frames[at].classList.remove('on');
+		frames[at = next].classList.add('on');
+	}, 2000);
+}

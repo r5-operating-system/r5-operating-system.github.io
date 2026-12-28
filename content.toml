@@ -34,12 +34,67 @@ pill = "not released yet"
 pill_ready = "{name} is out · Download →"   # once a release is published: a button to /download/
 shot = "hero"              # the big window
 
-[home.graphics]
-kicker = "01 · Graphics"
-title = "Your graphics chip finally has a job."
-text = "Every window drawn on the GPU. Soft shadows, frosted glass, Vulkan and OpenGL. No Linux required."
-hint = "Flip Dark/Light at the top. The pictures follow."
-shot = "vulkan"
+# The highlights right under the first screen (owner, 28 Dec 2026).
+# since = true puts the "since Alpha 1" mark on a tile.
+[home.highlights]
+kicker = "01 · Highlights"
+title = "What's in R5"
+since = "Since Alpha 1"
+since_note = "Things marked \"Since Alpha 1\" come with the next alpha."
+
+  [home.highlights.security]
+  title = "Apps have to ask before they change your computer"
+  text = "On R5 you work with your own account instead of root. If an app wants to change something for the whole computer, R5 dims the screen and asks for your permission."
+  shot = "uac-close"
+  points = [
+    ["sudo in Terminal", "For a command that needs root, type sudo and then your own password."],
+    ["Private home folders", "Your files are closed to the other people who use the computer."],
+    ["Screen lock", "Lock the screen when you leave and unlock it with your password."],
+  ]
+
+  [home.highlights.users]
+  title = "An account for everyone"
+  text = "Each user has their own desktop, files and settings. You can switch to a different account while your apps stay open. There's a guest mode too!"
+  shot = "signin-close"
+
+  [home.highlights.graphics]
+  title = "AMD and Intel graphics"
+  text = "R5 has hardware acceleration for the desktop and games, On Selected Hardware. In Alpha 1 that works with AMD. The next alpha adds Intel support."
+  chips = ["AMD", "Intel", "Vulkan", "OpenGL"]
+
+  [home.highlights.icons]
+  title = "100 new icons"
+  text = "We drew new icons for apps, settings and file types. They follow the style of Haiku's own icons, so old and new fit together."
+  since = true
+  icons = ["settings", "writan", "aomi", "appsolutely", "sendan", "terminal", "tracker", "login", "patience", "doubles", "showimage", "screen", "personalization", "touchscreen", "sounds", "midimonitor", "printers", "bluetooth", "wifi", "network", "notifications", "time", "memory", "archive-zip", "archive-7z", "devicemanager", "disks", "nvme-drive", "charactermap", "codycam", "rockfall", "snake", "pecobeat", "r5todo", "clipup", "video-file", "soundrecorder", "screensaver", "screenshot", "mediaconverter", "archive-rar", "nonogram", "flood", "untangle", "cpuinfo"]
+
+  [home.highlights.fixes]
+  number = "170+"
+  title = "tickets from Haiku's bug tracker fixed"
+  text = "After Alpha 1 came out we also made more than 500 other changes. These are some you may notice:"
+  points = [
+    "Your files are safer if the power goes out while R5 is saving.",
+    "R5 keeps running when you pull out a USB stick that was still in use.",
+    "Intel laptops could freeze under load. That is fixed.",
+    "Some USB keyboards missed letters when you typed fast. That is fixed too.",
+  ]
+
+  [home.highlights.games]
+  title = "Games that come with R5"
+  text = "You find them under Games in the Deskbar. They remember your best times and scores."
+  since = true
+  games = [
+    ["game-doubles", "Doubles", "Slide the tiles together until you reach 2048."],
+    ["game-patience", "Patience", "The card game you know from Windows, with real playing cards."],
+    ["game-memory", "Memory", "Turn over two cards and find the pairs."],
+    ["game-sudoku", "Sudoku", "The number puzzle, with a clock and hints."],
+  ]
+
+  [home.highlights.sneak]
+  title = "Sneak preview of the next alpha"
+  text = "It comes with Appsolutely, the app store for R5, where you'll find new games and older apps that we updated."
+  link = "See the apps →"
+  icons = ["appsolutely", "rockfall", "snake", "nonogram", "pecobeat", "clipup", "r5todo"]
 
 [home.theming]
 kicker = "02 · Make it yours"
@@ -82,108 +137,128 @@ text = "Pick a Deskbar and a window style and watch the screen change, the same 
   caption = "Classic (Haiku), for the purists. Grey bar, square tab, the way you remember it."
   quiet = true
 
+[home.graphics]
+kicker = "03 · Graphics"
+title = "Your graphics chip finally has a job."
+text = "The whole desktop has hardware acceleration, with soft shadows and frosted glass. Vulkan and OpenGL apps use it too. It works with AMD and Intel, On Selected Hardware, and there is no Linux underneath."
+hint = "Flip Dark/Light at the top. The pictures follow."
+shot = "glassy"
+
 [home.aomi]
-kicker = "03 · Native apps"
+kicker = "04 · Native apps"
 title = "Aomi, built for the future."
 text = "Aomi is a native R5 app, so its windows, menus and settings behave like the rest of your desktop. Underneath, the Servo engine loads the pages. Downloads open in a window of their own, and sites with a dark mode switch along with you. It's still experimental, so WebPositive stays installed too."
 shot = "aomi"
 
 [home.writan]
-kicker = "04 · Native apps"
+kicker = "05 · Native apps"
 title = "Get your Writan."
 text = "Writan is R5's own word processor, and a native app too. It opens and saves Word and OpenDocument files, and it does math: type a/b, press Space, and you have a fraction. It saves the careful way, so a crash or a full disk never leaves you with half a document."
 shot = "writan"
 
-[home.features]
-kicker = "05 · What's in the box"
-title = "The short version."
-
-  [[home.features.item]]
-  title = "A new look."
-  text = "Softer corners, frosted glass and a proper dark mode. There are three styles, Quiet, Balanced and Glassy: pick the one that matches how much glass you can take."
-  shot = "theme"
-
-  [[home.features.item]]
-  title = "Graphics in motion."
-  text = "Your graphics card now does more of the drawing, so the processor doesn't have to. Under the hood that's Skia, Vulkan through RADV, and OpenGL. Games can draw with Vulkan too, On Selected Hardware."
-  shot = "vulkan"
-
-  [[home.features.item]]
-  title = "Everything in one place."
-  text = "The settings you reach for most now live in one window: display, appearance, Wi-Fi, Bluetooth, power, game controllers and more. You won't have to go looking for them."
-  shot = "hero"
-
-  [[home.features.item]]
-  title = "Make yourself at home."
-  text = "Everyone gets their own account, files and space, with a proper sign-in screen and screen locking. Switch between people without closing a thing, lend your computer with a Guest account that cleans up after itself, and swap files in the Shared folder."
-  shot = "tracker"
-
-  [[home.features.item]]
-  title = "You're in charge."
-  text = "Apps no longer get full power over your computer. When something needs an administrator, R5 dims the screen and asks first. Need it in Terminal? Type sudo. Forgot your password? Reset it in Safe mode."
-  shot = "accounts"
-
-  [[home.features.item]]
-  title = "Room to spread out."
-  text = "Plug in a second monitor and your desktop grows with it. Windows glide across, every screen gets its own wallpaper, and you arrange them to fit your desk. Multi-monitor works On Selected Hardware."
-  shot = "display"
-
-  [[home.features.item]]
-  title = "Better connected."
-  text = "Wi-Fi 6 and WPA3 on cards that support them, for faster and safer wireless. There's IPv6 too, plus network discovery and Windows file sharing for the other machines on your network."
-  shot = "wifi"
-
-  [[home.features.item]]
-  title = "Ready for your devices."
-  text = "Print without a cable. Bring the controllers you already own: PlayStation, Xbox, Nintendo and 8BitDo are all welcome, rumble included, and so are the DualSense adaptive triggers."
-  shot = "controllers"
-
-  [[home.features.item]]
-  title = "Sound, upgraded."
-  text = "USB audio is more dependable, and there's HDMI audio, surround sound and MIDI 2.0. Good news if you listen to music, better news if you make it."
-  shot = "sound"
-
-  [[home.features.item]]
-  title = "More power. Less waste."
-  text = "R5 gets more out of modern 64-bit processors. It uses AVX2 and FMA when the chip has them, and it puts each job on the core that suits it."
-  shot = "information"
-
-  [[home.features.item]]
-  title = "Same soul. Even better."
-  text = "Your Haiku apps keep working, because the APIs they use are still there. You don't have to port or migrate anything. Same apps, nicer desktop."
-  shot = "terminal"
-
-[home.play]
-kicker = "06 · Play"
-title = "Controllers? So welcome."
-text = "Plug in, or pair over Bluetooth. Test the buttons, feel the rumble. No, we're not kidding."
-shot = "controllers"
+# What is coming: the store and the apps in it. TowerUp waits here until the
+# lead says version 1.7 is in the store:
+#   ["app-towerup", "TowerUp", "Build a tower in the city and watch people move in."]
+[home.soon]
+kicker = "06 · Sneak preview"
+title = "An app store for R5"
+text = "It's called Appsolutely. You choose an app, and it is installed together with the packages it needs. It has games we made for R5, Godot for making games yourself, and older apps that we updated and gave the look of R5."
+badge = "In the next alpha"
+apps = [
+  ["app-godot", "Godot", "Make your own 2D and 3D games."],
+  ["app-rockfall", "Rockfall", "Steer your ship and shoot the rocks around it."],
+  ["app-snake", "Snake", "Eat the eggs and don't bite yourself."],
+  ["app-nonogram", "Nonogram", "A number puzzle, up to 20 by 20 squares."],
+  ["app-pecobeat", "PecoBeat", "A drum machine with 47 drums.", "Enhanced for R5"],
+  ["app-libresprite", "LibreSprite", "Draw pixel art and small animations.", "Enhanced for R5"],
+  ["app-a_book", "A-Book", "A calendar that reminds you of appointments.", "Enhanced for R5"],
+  ["app-takenotes", "TakeNotes", "Sticky notes for your desktop.", "Enhanced for R5"],
+  ["app-clipup", "ClipUp", "Keeps a list of what you copied.", "Enhanced for R5"],
+  ["app-mrpeeps", "Mr. Peeps", "An address book.", "Enhanced for R5"],
+  ["app-beshare", "BeShare", "Share files and chat with other people.", "Enhanced for R5"],
+  ["app-r5todo", "R5 ToDo", "A to-do list that can remind you."],
+]
 
 [home.settings]
 kicker = "07 · Settings"
 title = "Change it. See it. Done."
 text = "Every setting in one tidy window. Changes apply right away, so there's no Save button to hunt for, and you can change your mind whenever you like."
-shot = "theme"
+# Screenshots of Settings that follow each other, like a short film. The window
+# has to be on the same place in every one of them.
+reel = ["settings-home", "display", "wallpaper", "notifications", "power", "accounts", "controllers", "desktop-deskbar"]
+reel_area = [0.15, 0.08, 0.77, 0.76]   # left, top, right, bottom: the part with the window
 
 [home.needyou]
 kicker = "08 · We need you"
 title = "Your card, in this log."
-text = "R5 talks to one graphics chip natively today. The Driver Kit will make the next one a lot easier: describe the chip, fill in the hardware part, pass the tests."
+text = "R5 talks to AMD and Intel graphics today, On Selected Hardware. The Driver Kit will make the next one a lot easier: describe the chip, fill in the hardware part, pass the tests."
 soon = "Driver Kit · coming soon"
 button = "★ Follow along on GitHub"
 # The lines that appear one by one. kind = ok (green), wait (yellow), no (red), dim (grey).
 log = [
   ["dim",  "[    0.412] gpu: looking for graphics chips…"],
-  ["ok",   "[    0.418] radeon_hd: Barcelo  ✓ native, on the GPU"],
-  ["wait", "[    0.419] Intel UHD Graphics (Comet Lake): Developing"],
+  ["ok",   "[    0.418] radeon_hd: AMD Radeon  ✓ native, on the GPU"],
+  ["ok",   "[    0.419] intel_extreme: Intel UHD  ✓ native, on the GPU"],
   ["no",   "[    0.420] your_card: not found. yet."],
   ["dim",  "[    0.421] gpu: falling back to software. it works, but it could fly."],
 ]
 
+[home.features]
+kicker = "09 · More in R5"
+title = "The short version."
+
+  [[home.features.item]]
+  title = "Sound"
+  text = "You choose your speakers and microphone in Settings, and set the volume for each app. For recording and mixing there is Media, with a channel strip for every app, a 10-band EQ and a page where you connect devices with cables."
+  since = true
+
+  [[home.features.item]]
+  title = "Screens"
+  text = "You can use a second monitor, On Selected Hardware, and each screen can have its own wallpaper. After Alpha 1 we added Scale, under Display, for when everything looks too small."
+
+  [[home.features.item]]
+  title = "Touch screens"
+  text = "Tapping, scrolling and zooming with two fingers work, and Settings has a page to set it up."
+  since = true
+
+  [[home.features.item]]
+  title = "Settings"
+  text = "There are new pages for the mouse, touchpad, keyboard, shortcuts, language, date and time, file types and the screen saver."
+  since = true
+
+  [[home.features.item]]
+  title = "Startup apps"
+  text = "You can have your own apps start when you sign in, with a launch file in your settings folder."
+  since = true
+
+  [[home.features.item]]
+  title = "Files"
+  text = "Archives such as zip, 7z and tar open like a folder. Press Space to look at a file without opening it."
+
+  [[home.features.item]]
+  title = "Network"
+  text = "R5 supports IPv6 and WPA3, Wi-Fi 6 on MediaTek cards, and shared folders on Windows computers."
+
+  [[home.features.item]]
+  title = "Game controllers"
+  text = "PlayStation, Xbox, Nintendo and 8BitDo controllers work over USB and Bluetooth. In Settings you can test the buttons and the rumble."
+
+  [[home.features.item]]
+  title = "Printers"
+  text = "Network printers work without installing a driver."
+
+  [[home.features.item]]
+  title = "Music"
+  text = "There is support for MIDI 2.0, low-latency audio, HDMI sound and surround sound."
+
+  [[home.features.item]]
+  title = "Haiku apps"
+  text = "R5 keeps Haiku's programming interfaces, so your Haiku apps run as they are."
+
 [home.end]
 kicker = "The end · for now"
-title = "Back soon."
-text = "Alpha 1 is pulled for a fix on some Intel laptops. Follow along and be first in line for the new build."
+title = "No download yet."
+text = "There is no download at the moment. Follow R5 on GitHub to hear when the next one is ready."
 button = "★ Follow on GitHub"
 button2 = "Read what's new"
 
@@ -296,7 +371,9 @@ caption = "Terminal — the familiar Haiku shell, ready when you need it."
 tags = ["Apps"]
 
 [[shot]]
+# Off the site until there is one made on the graphics chip: this one says llvmpipe.
 name = "vulkan"
+gallery = false
 caption = "VulkanTeapot — a Vulkan demo next to About R5."
 tags = ["Look"]
 
@@ -342,6 +419,7 @@ tags = ["Settings"]
 
 [[shot]]
 name = "information"
+gallery = false  # until the new picture is there: this one names a processor
 caption = "Information — processor, memory, graphics and storage at a glance."
 tags = ["Settings"]
 
@@ -352,6 +430,7 @@ tags = ["Settings"]
 
 [[shot]]
 name = "network"
+gallery = false  # until the new picture is there: this one shows Settings Home
 caption = "Network — wired connections and discovery."
 tags = ["Settings"]
 
@@ -403,6 +482,81 @@ gallery = false
 name = "windows-classic"
 gallery = false
 
+
+# The sign-in window from close by, for the accounts tile on Home.
+[[shot]]
+name = "signin-close"
+source = "signin"
+area = [0.3, 0.2, 0.7, 0.78]
+gallery = false
+[[shot]]
+name = "uac-close"
+source = "uac"
+area = [0.16, 0.09, 0.76, 0.745]
+gallery = false
+
+[[shot]]
+name = "uac"
+caption = "Administrator — R5 asks before an app changes your computer."
+tags = ["Look"]
+[[shot]]
+name = "game-doubles"
+area = [0.28, 0.03, 0.72, 0.94]
+cut = true
+gallery = false
+[[shot]]
+name = "game-patience"
+area = [0.0, 0.0395, 0.8445, 1.0]
+clear = [0.79, 0.0, 0.86, 0.0775]
+cut = true
+gallery = false
+[[shot]]
+name = "game-memory"
+area = [0.28, 0.03, 0.72, 0.94]
+cut = true
+gallery = false
+[[shot]]
+name = "game-sudoku"
+area = [0.28, 0.03, 0.72, 0.94]
+cut = true
+gallery = false
+[[shot]]
+name = "app-godot"
+gallery = false
+[[shot]]
+name = "app-snake"
+gallery = false
+[[shot]]
+name = "app-rockfall"
+gallery = false
+[[shot]]
+name = "app-nonogram"
+gallery = false
+[[shot]]
+name = "app-pecobeat"
+gallery = false
+[[shot]]
+name = "app-libresprite"
+gallery = false
+[[shot]]
+name = "app-clipup"
+gallery = false
+[[shot]]
+name = "app-r5todo"
+gallery = false
+[[shot]]
+name = "app-a_book"
+gallery = false
+[[shot]]
+name = "app-beshare"
+gallery = false
+[[shot]]
+name = "app-mrpeeps"
+gallery = false
+[[shot]]
+name = "app-takenotes"
+gallery = false
+
 # ---------------------------------------------------------------- What's new
 
 [whatsnew]
@@ -443,8 +597,10 @@ kits = [
   "<b>Archive Kit</b> — zip and other archives, opened like a folder",
   "<b>Document Kit</b> — pages, paragraphs and endless undo; Writan uses it",
   "<b>Security Kit</b> — password hashing and tamper-proof encryption",
-  "<b>Spelling Kit</b> — one personal dictionary for every program",
+  "<b>Spelling Kit</b> — one personal dictionary for every app",
   "<b>Web content view</b> — the view Aomi shows web pages in",
+  "<b>Online Kit</b> — the online accounts people set up in Settings",
+  "<b>Update Kit</b> — look for updates, and go back if a new build won't start",
   "<b>Settings modules</b> — add your own page",
   "<b>Accounts</b> — several people, one computer",
 ]
@@ -457,7 +613,7 @@ kits = [
 
   [[developers.card]]
   title = "The source"
-  text = "Everything is on GitHub: the code, the issues, and the honest changelog of what was tested where."
+  text = "Everything is on GitHub: the code, the issues, and a changelog with the reason for each change."
   link = "r5-operating-system/r5os →"
   url = "github"
 
@@ -472,8 +628,8 @@ kits = [
 
 [download]
 kicker = "Download"
-title = "Back soon."
-text = "We pulled Alpha 1 for a little while. It could stop right at the start on some Intel laptops, and we want that fixed first. A new build follows soon, and then this page gets its button back."
+title = "No download yet."
+text = "There is no download at the moment. The next one will be on this page."
 button = "★ Watch releases on GitHub"
 button2 = "See what's new"
 risk_title = "Use at your own risk"

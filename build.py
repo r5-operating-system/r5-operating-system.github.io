@@ -54,13 +54,18 @@ def _render(src: pathlib.Path, spec: dict) -> tuple[str, int, int]:
 	cut = spec.get("cut", False)
 	area = spec.get("area")
 	keep_small = spec.get("keep_small", False)
+	clear = spec.get("clear")  # a corner of another window, to cut away too
 	data = src.read_bytes()
-	key = hashlib.sha1(data + repr((cut, area, keep_small, 4)).encode()).hexdigest()[:16]
+	key = hashlib.sha1(data + repr((cut, area, keep_small, 4) + ((clear,) if clear else ())).encode()).hexdigest()[:16]
 	ext = "webp"
 	CACHE.mkdir(exist_ok=True)
 	cached = CACHE / f"{key}.{ext}"
 	if not cached.exists():
 		im = Image.open(src)
+		if clear:
+			w, h = im.size
+			im = im.convert("RGB")
+			im.paste((190, 212, 248), (int(clear[0] * w), int(clear[1] * h), int(clear[2] * w), int(clear[3] * h)))
 		if area:
 			w, h = im.size
 			im = im.crop((int(area[0] * w), int(area[1] * h), int(area[2] * w), int(area[3] * h)))
@@ -154,11 +159,30 @@ def page(path: str, title: str, body: str, active: str = "") -> None:
 
 # ------------------------------------------------------------ home
 
+def reel(sec: dict) -> str:
+	"""Screenshots that follow each other in one place (owner, 28 Dec 2026).
+	Not a GIF: that has 256 colours and cannot follow the Dark/Light switch."""
+	frames = ""
+	for n in sec["reel"]:
+		files = {v: ROOT / "screenshots" / f"{n}-{v}.png" for v in ("light", "dark")}
+		if not all(p.exists() for p in files.values()):
+			warnings.append(f"Reel: screenshot '{n}' needs a light and a dark version")
+			continue
+		spec = {"name": f"reel-{n}", "area": sec["reel_area"]}
+		light, w, h = _render(files["light"], spec)
+		dark, _, _ = _render(files["dark"], spec)
+		on = "" if frames else " on"
+		alt = "Settings, one page after another" if on else ""
+		frames += (f'<div class="pair frame{on}"><img class="d" src="{dark}" width="{w}" height="{h}" alt="{alt}" loading="lazy">'
+				   f'<img class="l" src="{light}" width="{w}" height="{h}" alt="" loading="lazy"></div>')
+	return f'<div class="reel">{frames}</div>'
+
+
 def scene(sec: dict, right: bool = False) -> str:
 	hint = f'<p class="hint">{sec["hint"]}</p>' if sec.get("hint") else ""
 	return (f'<section class="scene{" r" if right else ""}"><div class="txt"><div class="num">{sec["kicker"]}</div>'
 			f'<h2>{sec["title"]}</h2><p>{sec["text"]}</p>{hint}</div>'
-			f'<div class="stage">{shot(sec["shot"])}</div></section>')
+			f'<div class="stage">{reel(sec) if sec.get("reel") else shot(sec["shot"])}</div></section>')
 
 
 def hero_pill(hero: dict) -> str:
@@ -171,6 +195,46 @@ def hero_pill(hero: dict) -> str:
 	return f'<a class="pill out" href="/download/">{hero["pill_ready"].format(name=esc(name))}</a>'
 
 
+def since_mark(tile: dict) -> str:
+	"""The mark on what is newer than the published download."""
+	return f'<i class="since">{C["home"]["highlights"]["since"]}</i>' if RELEASE and tile.get("since") else ""
+
+
+def highlights(s: dict) -> str:
+	"""The tiles under the first screen (owner, 28 Dec 2026)."""
+	sec, users, gfx, icons, fixes = (s[k] for k in ("security", "users", "graphics", "icons", "fixes"))
+	head = lambda t: f'<h3>{t["title"]}</h3>{since_mark(t)}<p>{t["text"]}</p>'
+	facts = "".join(f"<div><b>{b}</b>{t}</div>" for b, t in sec["points"])
+	icon_row = lambda names: "".join(f'<img src="/assets/img/icons/{esc(i)}.svg" alt="" width="64" height="64" loading="lazy">' for i in names)
+	games = "".join(
+		f'<figure style="--r:{SHOTS[n]["w"] / SHOTS[n]["h"]:.3f}">{shot(n, "full", title)}<figcaption><b>{esc(title)}</b>{text}</figcaption></figure>'
+		for n, title, text in s["games"]["games"] if n in SHOTS)
+	note = f'<p class="hint">{s["since_note"]}</p>' if RELEASE else ""
+	return (f'<section class="high"><div class="num">{s["kicker"]}</div><h2>{s["title"]}</h2><div class="bento">'
+			f'<div class="tile safe"><div>{head(sec)}</div>{shot(sec["shot"], "full")}<div class="facts">{facts}</div></div>'
+			f'<div class="tile gfx">{head(gfx)}<div class="tags">{"".join(f"<span>{esc(c)}</span>" for c in gfx["chips"])}</div></div>'
+			f'<div class="tile users">{head(users)}{shot(users["shot"], "full")}</div>'
+			f'<div class="tile icons">{head(icons)}<div class="wall">{icon_row(icons["icons"])}</div></div>'
+			f'<div class="tile fixes"><div class="big">{fixes["number"]}</div>{head(fixes)}'
+			f'<ul>{"".join(f"<li>{p}</li>" for p in fixes["points"])}</ul></div>'
+			f'<div class="tile games">{head(s["games"])}<div class="four">{games}</div></div>'
+			f'<a class="tile peek" href="#sneak"><div>{head(s["sneak"])}<b>{s["sneak"]["link"]}</b></div><div class="wall">{icon_row(s["sneak"]["icons"])}</div></a>'
+			f'</div>{note}</section>')
+
+
+def soon(s: dict) -> str:
+	"""Sneak preview: the store and its apps, side by side."""
+	cards = ""
+	for name, title, text, *tag in s["apps"]:
+		if name in SHOTS:
+			mark = f"<i>{esc(tag[0])}</i>" if tag else ""
+			cards += f'<figure><div class="pic">{shot(name, "app", title)}</div><figcaption><b>{esc(title)}</b>{mark}<span>{text}</span></figcaption></figure>'
+		else:
+			warnings.append(f"Sneak preview: screenshot '{name}' is missing")
+	return (f'<section class="sneak" id="sneak"><div class="num">{s["kicker"]}</div><h2>{s["title"]}</h2><p>{s["text"]}</p>'
+			f'<span class="soon">{s["badge"]}</span><div class="apps">{cards}</div></section>')
+
+
 def build_home() -> None:
 	h = C["home"]
 	hero = h["hero"]
@@ -180,7 +244,7 @@ def build_home() -> None:
 	body = (f'<section class="hero"><div class="txt"><div class="num">{hero["kicker"]}</div><h1>{hero["title"]}</h1>'
 			f'<p>{hero["text"]}</p>{hero_pill(hero)}</div>'
 			f'<div class="stage">{shot(hero["shot"])}{extra}</div></section>')
-	body += scene(h["graphics"], right=True)
+	body += highlights(h["highlights"])
 
 	t = h["theming"]
 	def chips(items: list[dict], first: bool) -> str:
@@ -205,21 +269,13 @@ def build_home() -> None:
 				 f'<div class="screen"><img id="screen" src="{first["dark"]}" width="{first["w"]}" height="{first["h"]}" '
 				 f'alt="The R5 desktop"></div></div></section>')
 
+	body += scene(h["graphics"], right=True)
+
 	f = h["features"]
-	items = []
-	# Small pictures only once every point has one; otherwise the rows go crooked.
-	all_shots = all(it.get("shot") in SHOTS for it in f["item"])
-	if not all_shots:
-		warnings.append("The short version: pictures stay hidden until every point has its screenshot")
-	for it in f["item"]:
-		thumb = f'<div class="thumb">{shot(it["shot"])}</div>' if all_shots else ""
-		items.append(f'<div>{thumb}<b>{it["title"]}</b>{it["text"]}</div>')
+	items = "".join(f'<div><b>{it["title"]}{since_mark(it)}</b><span>{it["text"]}</span></div>' for it in f["item"])
 	body += scene(h["aomi"])
 	body += scene(h["writan"], right=True)
-	body += (f'<section class="features"><div class="num">{f["kicker"]}</div><h2>{f["title"]}</h2>'
-			 f'<div class="grid">{"".join(items)}</div></section>')
-
-	body += scene(h["play"])
+	body += soon(h["soon"])
 	body += scene(h["settings"], right=True)
 
 	strip = [shot(s["name"]) for s in C["shot"] if s.get("gallery", True) and s["name"] in SHOTS]
@@ -234,6 +290,9 @@ def build_home() -> None:
 				 f'<span class="cursor"></span></div><div><div class="num">{n["kicker"]}</div><h2>{n["title"]}</h2>'
 				 f'<p>{n["text"]}</p><p><span class="soon">{n["soon"]}</span></p>'
 				 f'<a class="btn" href="{C["site"]["github"]}">{n["button"]}</a></div></section>')
+
+	body += (f'<section class="features"><div><div class="num">{f["kicker"]}</div><h2>{f["title"]}</h2></div>'
+			 f'<div class="list">{items}</div></section>')
 
 	e = h["end_ready"] if RELEASE else h["end"]
 	count = downloads_text(e) if RELEASE else ""
