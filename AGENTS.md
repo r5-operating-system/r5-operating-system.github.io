@@ -43,7 +43,7 @@ What's new is only as current as `distro/WHATSNEW` in r5os. If it is behind, tha
 
 1. `git pull` first. Small diffs; change texts in `content.toml`, not in `build.py`.
 2. Preview: `py tools/fetch.py` (only when fresh data is needed), `py build.py`, then serve `_site` on `127.0.0.1` and look at it in the browser pane, on a wide screen and at phone size (375 px), in Dark and Light.
-3. Show the owner. Commit locally with the identity `r5-operating-system <232583956+nickrusman-bot@users.noreply.github.com>` and a plain-language message ("Website - what the visitor gets").
+3. Show the owner. Commit locally with the identity `r5-operating-system <232583956+r5-operating-system@users.noreply.github.com>` and a plain-language message ("Website - what the visitor gets").
 4. Ask before `git push`. After a push, the Action publishes in about two minutes; check the live page.
 5. Only refresh (no change): `gh workflow run pages.yml -R r5-operating-system/r5-operating-system.github.io`, wait for the run, check the live site.
 

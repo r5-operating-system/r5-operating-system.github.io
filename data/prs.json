@@ -4345,7 +4345,7 @@
 },
 {
 "number": 8,
-"title": "Merge pull request #4 from nickrusman-bot/cursor/tracker-desktop-overlay",
+"title": "Tracker - desktop icons, Arrange by and list drawing",
 "merged": "2026-10-26T17:34:04Z",
 "url": "https://github.com/r5-operating-system/r5os/pull/8",
 "intro": "Tracker: desktop icons, Arrange by, list drawing",
