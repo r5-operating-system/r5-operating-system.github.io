@@ -1,6 +1,6 @@
 # Startprompt voor de website
 
-Open een nieuwe Claude-sessie met als map `C:\Users\nickr\Projects\r5-operating-system.github.io`
+Open een nieuwe Claude-sessie met als map `r5-operating-system.github.io`
 en plak dit erin. Vul alleen de laatste regel in.
 
 ---

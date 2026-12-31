@@ -2540,7 +2540,7 @@
 "title": "Tools - VirtualBox waits until a build is done",
 "merged": "2026-11-12T22:04:57Z",
 "url": "https://github.com/r5-operating-system/r5os/pull/4221",
-"intro": "run-vbox-r5.ps1 refuses to copy r5-os.image while /home/nickr/r5os/.jam.lock is held or jam / qemu-system-x86 runs in WSL. Message: \"A jam or QEMU run is busy in WSL; try again when it is done.\" (AFTER-M8 item 13)",
+"intro": "run-vbox-r5.ps1 refuses to copy r5-os.image while ~/r5os/.jam.lock is held or jam / qemu-system-x86 runs in WSL. Message: \"A jam or QEMU run is busy in WSL; try again when it is done.\" (AFTER-M8 item 13)",
 "area": "System"
 },
 {
