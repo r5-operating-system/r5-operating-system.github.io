@@ -693,7 +693,7 @@ status = "Hardware acceleration runs On Selected Hardware. VirtualBox and QEMU a
 # The Download page once a release is published (data/release.json from tools/fetch.py).
 # The title is the release's own name, e.g. "R5 2026.1 Alpha 1 (Build 10100)".
 [download.ready]
-text = "An early test version. Expect rough edges, and please tell us what breaks. Start R5 from a USB stick and you can look around without touching anything on your computer. You can install it on a disk too, but back up your files first."
+text = "An early test version. Expect rough edges, and please tell us what breaks. Start R5 from a USB stick and you can look around without touching anything on your computer. You can install it on a disk too, but back up your files first. You need a 64-bit PC with an x86-64-v2 processor (SSE4.2 and POPCNT). That is roughly Intel from 2009 or AMD from 2011 and newer."
 button = "Download"
 button2 = "Release notes and known limits"
 steps_title = "Make a USB stick"
