@@ -69,9 +69,9 @@ since_note = "Things marked \"Since Alpha 1\" come with the next alpha."
   icons = ["settings", "writan", "aomi", "appsolutely", "sendan", "terminal", "tracker", "login", "patience", "doubles", "showimage", "screen", "personalization", "touchscreen", "sounds", "midimonitor", "printers", "bluetooth", "wifi", "network", "notifications", "time", "memory", "archive-zip", "archive-7z", "devicemanager", "disks", "nvme-drive", "charactermap", "codycam", "rockfall", "snake", "pecobeat", "r5todo", "clipup", "video-file", "soundrecorder", "screensaver", "screenshot", "mediaconverter", "archive-rar", "nonogram", "flood", "untangle", "cpuinfo"]
 
   [home.highlights.fixes]
-  number = "170+"
+  number = "300+"
   title = "tickets from Haiku's bug tracker fixed"
-  text = "After Alpha 1 came out we also made more than 500 other changes. These are some you may notice:"
+  text = "We fixed about half of them after Alpha 1 came out, and made more than 900 changes in all since then. These are some you may notice:"
   points = [
     "Your files are safer if the power goes out while R5 is saving.",
     "R5 keeps running when you pull out a USB stick that was still in use.",
